@@ -5,7 +5,7 @@
 ## \copyright CeCILL 2.1 Free Software license
 # ---------------------------------------------------------------------------- #
 PROJECT = recettes
-BROWSER = firefox
+BROWSER = chromium
 
 .SUFFIXES:
 

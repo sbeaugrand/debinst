@@ -27,6 +27,9 @@
       PATH={{ home }}/.local/bin:/usr/local/bin:/usr/bin:/bin
       if [ -d {{ home }}/install/debinst/bin ]; then
           PATH=$PATH:{{ home }}/install/debinst/bin
+          alias goto='goto.sh'
+          alias rkill='rkill.sh'
+          alias mc='mountcrypted.sh'
       fi
       if [ -d {{ home }}/bin ]; then
           PATH=$PATH:{{ home }}/bin

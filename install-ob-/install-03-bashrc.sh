@@ -16,9 +16,7 @@ bashrc()
 export DVDCSS_METHOD=title
 
 alias dns='dns.sh'
-alias goto='goto.sh'
 alias mutt='mutt.sh'
-alias rkill='rkill.sh'
 alias hotspot='hotspot.sh'
 alias scan2pdf='scan2pdf.sh'
 alias tuxguitar='tuxguitar.sh'

@@ -6,12 +6,6 @@ source $idir/hardware/install-op-pc-a0.sh
 sourceList "
 install-op-/install-op-autologin.sh
 install-op-/install-op-dafont.sh
-install-op-/install-op-firefox-abp.sh
-install-op-/install-op-firefox-safesearch.sh
-install-op-/install-op-firefox-vdh.sh
-install-op-/install-op-firefox-vdhcoapp.sh
-install-op-/install-op-firefox-cookies.sh
-install-op-/install-op-firefox-automute.sh
 install-op-/install-op-fonts-gcodefonts.sh
 install-op-/install-op-fstab.sh
 install-op-/install-op-kivy.sh

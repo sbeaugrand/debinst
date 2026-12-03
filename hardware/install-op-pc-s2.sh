@@ -3,11 +3,6 @@
 # ---------------------------------------------------------------------------- #
 sourceList "
 install-op-/install-op-autologin.sh
-install-op-/install-op-firefox-abp.sh
-install-op-/install-op-firefox-vdh.sh
-install-op-/install-op-firefox-vdhcoapp.sh
-install-op-/install-op-firefox-cookies.sh
-install-op-/install-op-firefox-automute.sh
 install-op-/install-op-fstab.sh
 install-pr-/install-pr-bashrc.sh
 install-op-/install-op-ssh-keygen.sh

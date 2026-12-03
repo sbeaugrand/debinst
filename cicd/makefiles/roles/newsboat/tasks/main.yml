@@ -5,9 +5,18 @@
 # ---------------------------------------------------------------------------- #
 ---
 - name: urls
-  lineinfile:
+  blockinfile:
     path: "{{ home }}/.newsboat/urls"
-    line: https://micronews.debian.org/feeds/feed.rss
+    block: |
+      https://www.journalduhacker.net/rss
+      https://micronews.debian.org/feeds/feed.rss
+    create: yes
+
+- name: config
+  blockinfile:
+    path: "{{ home }}/.newsboat/config"
+    block: |
+      browser "chromium %u"
     create: yes
 
 - name: unread.sh

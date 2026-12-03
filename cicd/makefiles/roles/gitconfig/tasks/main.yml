@@ -24,3 +24,23 @@
         diffy = difftool -y --extcmd=\"colordiff -ydw -W$(tput cols)\"
         alias = ! git config --global --get-regexp alias. | grep -v alias.alias
   become: yes
+
+- name: git config --global --get user.name
+  command: git config --global --get user.name
+  register: git_user_name
+  changed_when: false
+  failed_when: false
+
+- name: git config --global user.name
+  command: git config --global user.name "{{ user }}"
+  when: git_user_name.rc != 0
+
+- name: git config --global --get user.email
+  command: git config --global --get user.email
+  register: git_user_email
+  changed_when: false
+  failed_when: false
+
+- name: git config --global user.email
+  command: git config --global user.email "{{ user }}@{{ ansible_facts["hostname"] }}"
+  when: git_user_email.rc != 0

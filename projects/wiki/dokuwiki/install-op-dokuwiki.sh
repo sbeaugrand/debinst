@@ -179,10 +179,10 @@ Todo:
 
 sudo vi /etc/apache2/apache2.conf +/'Directory .usr.share'  # AllowOverride All
 sudo systemctl reload apache2
-firefox http://localhost/dokuwiki/
+chromium http://localhost/dokuwiki/
 vi README.md  # domain + cert + cerbot renew + fail2ban
 sudo vi /etc/apache2/sites-enabled/dokuwiki.conf  # domain + cert
 sudo systemctl reload apache2
-firefox http://$host/dokuwiki/
+chromium http://$host/dokuwiki/
 
 EOF

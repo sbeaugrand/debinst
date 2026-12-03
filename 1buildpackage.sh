@@ -166,6 +166,7 @@ ls -1 -d 2>/dev/null\
  .password-store/*\
  .config/supertuxkart/*/*.xml\
  .config/libreoffice/*/user/pack/wordbook/*\
+ .config/chromium/Default/Bookmarks\
  .local/share/evolution/addressbook/system/contacts.db
 dir=`ls -d 2>/dev/null .mozilla/firefox/*.default*/bookmarkbackups`
 if [ -n "$dir" ]; then

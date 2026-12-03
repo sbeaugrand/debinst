@@ -5,9 +5,6 @@ sourceList "
 install-op-/install-op-autologin.sh
 install-op-/install-op-imscripts.sh
 install-op-/install-op-dafont.sh
-install-op-/install-op-firefox-abp.sh
-install-op-/install-op-firefox-cookies.sh
-install-op-/install-op-firefox-automute.sh
 install-op-/install-op-ssh-keygen.sh
 install-op-/install-op-ssh-server.sh
 hardware/install-op-lp-ts5000.sh

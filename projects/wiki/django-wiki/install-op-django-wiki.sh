@@ -224,10 +224,10 @@ python3 manage.py createsuperuser
 echo "user='$user'; mail='$mail'; password='1234'" | cat - ../createuser.py | python3 manage.py shell
 
 sudo systemctl reload apache2
-firefox http://localhost/$app/
+chromium http://localhost/$app/
 vi README.md  # domain + cert
 sudo vi /etc/apache2/sites-enabled/$app.conf  # domain + cert
 sudo systemctl reload apache2
-firefox http://$host/$app/
+chromium http://$host/$app/
 
 EOF

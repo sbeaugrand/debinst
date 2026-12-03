@@ -21,6 +21,7 @@
     - packages-localhost
     - gitconfig
     - uncrustify
+    - w3m
     # Desktop roles
     - elpa-markdown
     - emacs

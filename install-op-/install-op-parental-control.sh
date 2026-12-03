@@ -194,13 +194,13 @@ fi
 # ---------------------------------------------------------------------------- #
 # firefox
 # ---------------------------------------------------------------------------- #
-file=/etc/firefox-esr/firefox-esr.js
-if notGrep "network.trr.mode" $file; then
-    cp $file $tmpf
-    cat >>$tmpf <<EOF
-
-pref("network.trr.mode", 5, locked);
-EOF
-    sudoRoot cp $tmpf $file
-    rm $tmpf
-fi
+#file=/etc/firefox-esr/firefox-esr.js
+#if notGrep "network.trr.mode" $file; then
+#    cp $file $tmpf
+#    cat >>$tmpf <<EOF
+#
+#pref("network.trr.mode", 5, locked);
+#EOF
+#    sudoRoot cp $tmpf $file
+#    rm $tmpf
+#fi

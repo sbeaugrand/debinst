@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------- #
+## \author Sebastien Beaugrand
+## \sa http://beaugrand.chez.com/
+## \copyright CeCILL 2.1 Free Software license
+# ---------------------------------------------------------------------------- #
+---
+- name: "{{ home }}/.w3m/config"
+  lineinfile:
+    path: "{{ home }}/.w3m/config"
+    regexp: '^anchor_color '
+    line: anchor_color cyan
+    create: yes

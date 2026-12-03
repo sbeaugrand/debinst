@@ -23,7 +23,7 @@ title=`grep DTITLE $cddb | cut -d '=' -f 2`
 if [ -z "$title" ]; then
     discid=`cat discid.txt | grep "CDINDEX discid" | cut -d ' ' -f3`
     echo
-    echo firefox https://musicbrainz.org/cdtoc/$discid
+    echo chromium https://musicbrainz.org/cdtoc/$discid
     echo
     exit 0
 fi

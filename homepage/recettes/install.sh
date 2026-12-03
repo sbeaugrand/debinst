@@ -33,7 +33,7 @@ rm recettes.tmp
 
 prepare ingredients.txt
 
-# unicité
+# unicite'
 cat recettes.txt | cut -c10- >recettes.tmp
 n=`cat recettes.tmp | wc -l`
 for ((i = 1; i <= n; ++i)); do
