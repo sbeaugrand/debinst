@@ -293,7 +293,7 @@ ttwstatic.com
 tiktokcdn.com
 bytevcloudapi.com
 pipopay.com
-scdn.co # Spotify
+.scdn.co.$ # Spotify (ancre : sascdn.com, regie, ne doit pas correspondre)
 scopely.io # jeux
 loomgames.com
 squadbustersgame.com
@@ -688,3 +688,72 @@ poshmark.com
 posh.mk
 joliechoses.com
 customchic.co.uk
+# ---------------------------------------------------------------------------- #
+# Ajouts du 2026-12-06 (releve sur deux semaines)
+# ---------------------------------------------------------------------------- #
+iledefrance-mobilites.fr # IDFM (iledefrance-mobilites.matomo.cloud y est bloque)
+wizway.fr # passe Navigo sur le telephone
+-contacts.icloud.com # contacts iCloud (CardDAV)
+guzzoni-apple-com.v.aaplimg.com # Siri
+configuration.ls.v.aaplimg.com
+gmscompliance-pa.googleapis.com # Google Play services
+lamssettings-pa.googleapis.com
+androidpay-users-pa.googleapis.com # Google Wallet
+pay-users-pa.googleapis.com
+gameswhitelisted.googleapis.com # Play Jeux
+support.google.com
+forms.gle # Google Forms (scolaire)
+.scf.usercontent.goog # contenus isoles Google (Gemini, AI Studio)
+[ ]youtube.com.$
+clientsdk.launchdarkly.com # options des applis (events y est bloque)
+features.growthbook.thelegogroup.com # options des applis Lego
+deezer.com # Deezer
+dzcdn.net
+dailymotion.com # Dailymotion (dmads et dmxleo y sont bloques)
+dmcdn.net
+api.tunemymusic.com
+themoviedb.org
+getyarn.io
+pons.com # dictionnaire
+kastatic.org # Khan Academy
+digilamp.fr # La Digitale (scolaire)
+digiwall.app
+cdn.ampproject.org
+bit.ly # raccourcisseur de liens
+sierra.chat # chat des services clients
+fortnite.gg # sites autour de Fortnite et des jeux
+fnggcdn.com
+fortnite-api.com
+4nite.site
+deltaforcetools.gg
+www.dexerto.fr # (ppid.dexerto.com y est bloque)
+fanfr.com
+scufgaming.com
+geometrydash # sites de jeu Geometry Dash (pub wgplayer bloquee)
+lolygames.github.io
+otakugame.fr
+jeu.video
+learnings.ai # jeux mobiles Learnings
+fastbundle.co # applis Shopify des boutiques
+vennapps.com
+drivecommerce.com
+automizely.com
+bogos.io
+spicegems.org
+fonts.themefullstack.com
+consentmo.com # bandeau cookies Shopify
+apm.mc
+www.amazon.de
+www.bioviva.com
+woodstockcustom.com
+aquaportail.com
+wein.plus
+adhesifs-de-france.fr
+greenfrogpatterns.com
+sci-draw.com
+sephora.fr
+fertilityfriend.com
+as8677.net # noms techniques, impossibles a classer
+[ ]a[0-9a-f]\{16\}.awsglobalaccelerator.com.$
+[ ][a-z0-9]\{10\}.execute-api.[a-z0-9-]*.amazonaws.com.$
+[ ][a-z0-9]\{32\}.lambda-url.[a-z0-9-]*.on.aws.$

@@ -856,3 +856,57 @@ binfenxie.com
 ankhx.com
 dailyinnovation.biz
 storage.yandexcloud.net
+# ---------------------------------------------------------------------------- #
+# Ajouts du 2026-12-06 (releve sur deux semaines)
+# ---------------------------------------------------------------------------- #
+# == Telemetrie, A/B tests et sondages d'applis ==
+uaas.yandex.ru
+matomo.cloud
+screeb.app
+survicate.com
+survicate-cdn.com
+segment.com
+segment.io
+segmentapis.com
+iterable.com
+adjust.world
+data.amazon.fr
+data.amazon.de
+unagi.amazon.de
+fls-eu.amazon.de
+# == Google : role inconnu, troisieme releve (a surveiller) ==
+voilatile-pa.googleapis.com
+voledevice-pa.googleapis.com
+ulp1p-pa.googleapis.com
+# == Regies video et de sites de jeux ==
+vidazoo.com
+playwire.com
+intergi.com
+intergient.com
+fusion-platform.com
+wgplayer.com
+qortex.ai
+tappx.com
+gbads.net
+rapt-c-0.net
+rapt-c-1.net
+ispot.tv
+# == Identifiants publicitaires et synchronisation ==
+ad.gt
+mygaru.com
+mgaru.dev
+ppid.dexerto.com
+rbstsystems.bid
+rbstsystems.live
+spadsync.com
+syncingbridge.com
+lunamedia.live
+richaudience.com
+shb-sync.com
+# == Jeux-concours (collecte de donnees) et chargeur inconnu des sites de jeux ==
+tirokdo.com
+content-loader.com
+# == Anti-adblock a noms aleatoires ==
+pleasantmelon.pro
+specialllama.com
+merequartz.com

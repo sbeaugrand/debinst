@@ -22,7 +22,7 @@ Les deux listes peuvent se chevaucher sans problème. dnscrypt-proxy n'utilise q
 
 Le seul effet du chevauchement concerne le rapport : un motif large dans allow.in (`facebook.com`, `weward`, `mozilla.org`…) masque aussi les nouveaux sous-domaines de ce domaine, y compris un futur traceur. On accepte ce compromis pour les domaines de confiance, mais pas pour les autres. Ainsi, le 2026-11-08, `yandex.` (qui recouvrait mc.yandex, appmetrica et startup.mobile.yandex) a été remplacé par les seuls noms de la recherche (`yandex.ru`, `yandex.com`, `ya.ru`, `familysearch.yandex`, `yastatic.net`, `avatars.mds.yandex.net`).
 
-Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il recouvre) : `fbcdn.net` 5, `vinted` 3, `cloudflare.com` 3, `scdn.co` 2, `clients6.google.com` 2, puis une quinzaine de motifs qui en recouvrent un seul. Prochains candidats à réduire : `cloudflare.com` et `scdn.co`. Ce dernier n'est pas ancré, il correspond donc aussi à `sascdn.com`, une régie publicitaire.
+Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il recouvre) : `fbcdn.net` 5, `vinted` 3, `cloudflare.com` 3, `scdn.co` 2, `clients6.google.com` 2, puis une quinzaine de motifs qui en recouvrent un seul. Prochain candidat à réduire : `cloudflare.com`. Le 2026-12-06, `scdn.co` a été ancré (`.scdn.co.$`) : il correspondait aussi à `sascdn.com`, une régie publicitaire.
 
 ## Décisions prises
 
@@ -52,6 +52,13 @@ Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il 
 - **Liens de suivi** : `app.link` et `bnc.lt` (Branch, `branch.io` était déjà bloqué) et `mj.am` (Mailjet, comme `awstrack.me`) sont bloqués le 2026-11-22. Conséquence : les liens de certains e-mails ou SMS ne s'ouvrent plus. Si c'est trop gênant, retirer ces lignes.
 - **TimeLimit** (`api.parental-controls.com`, contrôle parental timelimit.io) : autorisé le 2026-11-22. Le bloquer empêcherait l'appli de synchroniser ses règles.
 - **Anti-fraude des paiements** (iovation `iesnare.com`, Sift) : autorisés, comme Zimperium.
+- **Services Google inconnus** (`voilatile-pa`, `voledevice-pa`, `ulp1p-pa`) : bloqués le 2026-12-06, troisième relevé. Si un service Google ou Android se met à mal fonctionner, regarder d'abord de ce côté.
+- **Sites de jeux en navigateur** (Geometry Dash non officiels, fortnite.gg, lolygames…) : autorisés le 2026-12-06, comme Poki. Leurs régies (`wgplayer.com`, Playwire/Intergient, Vidazoo, Qortex, Venatus `fusion-platform.com`, Raptive `rapt-c-*`) sont bloquées. Si un jeu ne se charge plus, `wgplayer.com` est le premier suspect (il sert peut-être aussi de lanceur).
+- **Télémétrie et sondages d'applis** : Segment, Iterable (comme Braze), Screeb et Survicate (comme Hotjar), Matomo Cloud (`matomo.cloud`, vu chez IDFM), `adjust.world` et `uaas.yandex.ru` (expériences A/B de Yandex, 26 requêtes) bloqués le 2026-12-06. `data.amazon.*` est bloqué avec `unagi` et `fls` puisqu'il apparaît maintenant avec eux sur amazon.de. Les liens de suivi Iterable dans les e-mails ne s'ouvriront plus.
+- **`tirokdo.com`** (jeux-concours qui collectent des données personnelles pour le marketing) et **`content-loader.com`** (44 requêtes, rôle inconnu, probablement un chargeur de pub sur les sites de jeux) : bloqués le 2026-12-06.
+- **IDFM** : `iledefrance-mobilites.fr` et Wizway (passe Navigo sur le téléphone) autorisés le 2026-12-06.
+- **Musique et vidéo** : Deezer (`deezer.com`, `dzcdn.net`) et Dailymotion (`dailymotion.com`, `dmcdn.net`, ses régies `dmads` et `dmxleo` restent bloquées) autorisés le 2026-12-06.
+- **Noms techniques AWS** (`execute-api`, `lambda-url…on.aws`, `awsglobalaccelerator`) : masqués dans le rapport par des motifs ancrés, comme CloudFront.
 
 ## Historique
 
@@ -62,15 +69,16 @@ Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il 
 | 2026-11-08 | 1 064 (341 noms) | 233 (79 noms, 78 % classées) | Stores d'APK bloqués, Epic Games autorisé, Huya, dcg.microsoft et SDK inconnus bloqués, `yandex.` réduit. |
 | 2026-11-15 | 1 468 (344 noms) | 83 (37 noms, 94 % classées) | Ezoic, Qihoo 360, Hotjar, ShareThis, Outbrain (images) bloqués. Telegram, les distributions CloudFront anonymes, beaucoup de sites marchands et de sites sur l'audition autorisés. |
 | 2026-11-22 | 430 (184 noms) | 26 (17 noms, 94 % classées, simulé) | Tealium et GTM côté serveur, Utiq, Smartlook, sondes Microsoft, anti-adblock à noms aléatoires, Branch/Mailjet, faux jsdelivr bloqués. École (Kahoot, Jamf, Okta), Orange, Free et boutiques autorisés. |
+| 2026-12-06 | 580 (189 noms) sur deux semaines | 31 (15 noms, 95 % classées, simulé) | Tirokdo, `content-loader.com`, régies des sites de jeux, synchronisation d'identifiants, Segment, Iterable, Screeb, Survicate, Matomo Cloud, Yandex UaaS et les trois services Google inconnus bloqués. Deezer, Dailymotion, IDFM, sites de jeux, applis Shopify autorisés. |
 
 ## À décider ou à identifier
 
-Restants de la semaine du 2026-11-22 (simulation avec les suggestions appliquées) :
+Restants du relevé du 2026-12-06 (simulation avec les suggestions appliquées) :
 
-- `voilatile-pa.googleapis.com` (5, deuxième semaine), `voledevice-pa.googleapis.com`, `ulp1p-pa.googleapis.com` : services Google dont on ne connaît pas le rôle. Pas bloqués malgré la règle des deux semaines, car un service Google système qui casse est difficile à diagnostiquer. À bloquer la semaine prochaine s'ils sont toujours là.
-- `www.eliteapp.channel`, `dl.listdl.com`, `www.mczbf.com`, `static.qovani.com`, `builder-sdks.bryj.ai`, `static.tblcontent.com`, `pdscrb.com` (ipv4, verifi) : rôle inconnu, une ou deux requêtes. À bloquer s'ils reviennent.
-- `data.amazon.fr` (2) : peut-être de la télémétrie Amazon (comme `unagi` et `fls`), pas confirmé.
-- Des noms techniques (execute-api amazonaws, `img-cache.net`, `as8677.net`, `crossdesk.com`) : on peut les ignorer.
+- `polarbyte.com` (`cdn`, `events`) et `a.flower-byte.com` : probablement de l'adtech, pas confirmé.
+- `prod-ugap.ready2tap.eu` : peut-être lié aux titres de transport sur téléphone (vu avec IDFM et Wizway). Ne pas bloquer sans vérifier.
+- `s-install.avcdn.net` : installeur d'Avast ou AVG. Antivirus légitime, mais il faut savoir sur quel appareil il a été installé (comme pour Qihoo 360).
+- `consentag.eu` (4), `fo.iemiq.com` (4), `hostels.assd.com` (6), `connect.museagent.com` (3), `api.sve.cc`, `cdn.506.io`, `drrv.co`, `img-cache.net` : rôle inconnu, peu de requêtes. À bloquer s'ils reviennent (sauf `img-cache.net`, déjà vu et ignoré).
 
 ## Pistes hors de ce répertoire
 
@@ -79,8 +87,8 @@ Restants de la semaine du 2026-11-22 (simulation avec les suggestions appliquée
 
 ## Procédure pour la prochaine fois
 
-1. Copier dans blocked-names.txt les sections de deny-suggest.txt qui ne s'y trouvent pas encore. Tout ce qui précède « Ajouts du 2026-11-22 » y est déjà, il ne reste donc que cette dernière section à copier. Pour le vérifier : `grep -v '^#' deny-suggest.txt | grep -vxF -f /etc/dnscrypt-proxy/blocked-names.txt`.
-2. Copier allow-suggest.in à la fin d'allow.in.
+1. Copier dans blocked-names.txt les sections de deny-suggest.txt qui ne s'y trouvent pas encore. Tout ce qui précède « Ajouts du 2026-12-06 » y est déjà, il ne reste donc que cette dernière section à copier. Pour le vérifier : `grep -v '^#' deny-suggest.txt | grep -vxF -f /etc/dnscrypt-proxy/blocked-names.txt`.
+2. Copier allow-suggest.in à la fin d'allow.in (depuis le 2026-12-06, Claude modifie directement allow.in et il n'y a plus d'allow-suggest.in).
 3. Redémarrer dnscrypt-proxy, attendre une semaine, puis lancer `make S=1w > check-1w.out`.
 4. Demander à Claude d'affiner à partir de ce fichier, de `check-1w.out`.
 5. Mettre à jour le tableau « Historique » et la liste « À décider ».
