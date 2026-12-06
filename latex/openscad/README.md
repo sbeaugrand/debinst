@@ -1,6 +1,6 @@
 # scad to SVG with gl2ps (experimental)
 ```sh
-git clone https://github.com/Open-Cascade-SAS/gl2ps.git
+git clone https://github.com/Open-Cascade-SAS/gl2ps.git  # or https://gitlab.onelab.info/gl2ps/gl2ps.git
 git clone https://github.com/openscad/openscad.git
 vi openscad/scripts/uni-get-dependencies.sh +/get_debian_8_deps
 equivs-build openscad-control
@@ -15,8 +15,7 @@ cd build
 cmake ..
 make
 sudo make install
-LANG=C openscad
-File => Export => Export as Image
+LANG=C openscad  # File => Export => Export as Image
 ```
 ```sh
 # This works for the table-de-jardin.scad example
@@ -43,9 +42,9 @@ make
 cd
 tar xJf blender-3.6.3-linux-x64.tar.xz
 blender-3.6.3-linux-x64/blender
-Edit => Preferencies => Add-ons => Render: Freestyle SVG Exporter
 ```
-```sh
+```
+Edit => Preferencies => Add-ons => Render: Freestyle SVG Exporter
 Cube => Delete
 File => Import => Stl
 Scale
