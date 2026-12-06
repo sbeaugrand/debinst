@@ -23,12 +23,14 @@ if notGrep "parental" $file; then
 # Empty listen_addresses to use systemd socket activation
 listen_addresses = []
 server_names = ['sfw.scaleway-fr', 'dns0-kids']
+ignore_system_dns = true
+bootstrap_resolvers = ['9.9.9.9:53', '1.1.1.1:53']
 blocked_query_response = 'a:$ipr'
 cloaking_rules = 'cloaking-rules.txt'
 
 [sources.'parental-control']
   urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/parental-control.md', 'https://download.dnscrypt.info/resolvers-list/v3/parental-control.md', 'https://ipv6.download.dnscrypt.info/resolvers-list/v3/parental-control.md', 'https://download.dnscrypt.net/resolvers-list/v3/parental-control.md']
-  cache_file = 'parental-control.md'
+  cache_file = '/var/cache/dnscrypt-proxy/parental-control.md'
   minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
 
 [query_log]
