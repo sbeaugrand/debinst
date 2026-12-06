@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500"
+     font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <!-- symbole masse -->
+    <g id="gnd" stroke="#000" stroke-width="2">
+      <line x1="0" y1="0" x2="0" y2="10"/>
+      <line x1="-12" y1="10" x2="12" y2="10"/>
+      <line x1="-7" y1="15" x2="7" y2="15"/>
+      <line x1="-2" y1="20" x2="2" y2="20"/>
+    </g>
+    <!-- symbole +12 V -->
+    <g id="vcc" stroke="#000" stroke-width="2" fill="none">
+      <line x1="0" y1="0" x2="0" y2="-14"/>
+      <polyline points="-7,-7 0,-14 7,-7"/>
+    </g>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="500" fill="#fff"/>
+
+  <text x="500" y="28" text-anchor="middle" font-size="16" font-weight="bold">
+    Interface OBD K-line (schéma Perquin, prj.perquin.com) – version Whadda WPI440
+  </text>
+  <text x="500" y="48" text-anchor="middle" fill="#c00000">
+    modifications en rouge : R6 ajoutée entre RXD et GND (pont diviseur avec R2), R4 passée de 10k à 1k (obligatoire)
+  </text>
+  <g transform="translate(0,30)">
+
+  <g stroke="#000" stroke-width="2" fill="none">
+    <!-- ===== Connecteur WPI440 (gauche) ===== -->
+    <path d="M34,194 l12,12 M46,194 l-12,12"/>   <!-- TXD -->
+    <path d="M34,234 l12,12 M46,234 l-12,12"/>   <!-- RXD -->
+    <path d="M34,274 l12,12 M46,274 l-12,12"/>   <!-- GND -->
+
+    <!-- TXD -> R1 -> base Q1 -->
+    <line x1="40" y1="200" x2="170" y2="200"/>
+    <rect x="170" y="192" width="60" height="16"/>
+    <line x1="230" y1="200" x2="310" y2="200"/>
+
+    <!-- Q1 BC547 (NPN) -->
+    <circle cx="324" cy="200" r="24"/>
+    <line x1="310" y1="186" x2="310" y2="214" stroke-width="3"/>
+    <polyline points="310,193 334,177 334,130"/>
+    <line x1="310" y1="207" x2="334" y2="223" marker-end="url(#arr)"/>
+    <line x1="334" y1="223" x2="334" y2="270"/>
+    <!-- R3 -->
+    <rect x="326" y="80" width="16" height="50"/>
+    <line x1="334" y1="80" x2="334" y2="66"/>
+
+    <!-- collecteur Q1 -> R5 -> base Q2 -->
+    <polyline points="334,155 380,155 380,200 400,200"/>
+    <rect x="400" y="192" width="60" height="16"/>
+    <line x1="460" y1="200" x2="530" y2="200"/>
+
+    <!-- Q2 BC547 (NPN) -->
+    <circle cx="544" cy="200" r="24"/>
+    <line x1="530" y1="186" x2="530" y2="214" stroke-width="3"/>
+    <polyline points="530,193 554,177 554,130"/>
+    <line x1="530" y1="207" x2="554" y2="223" marker-end="url(#arr)"/>
+    <line x1="554" y1="223" x2="554" y2="270"/>
+    <!-- R4 -->
+    <rect x="546" y="80" width="16" height="50" stroke="#c00000" stroke-width="2.5"/>
+    <line x1="554" y1="80" x2="554" y2="66"/>
+
+    <!-- ligne K -->
+    <line x1="554" y1="155" x2="800" y2="155"/>
+
+    <!-- RXD -> R2 -> ligne K -->
+    <polyline points="40,240 130,240 130,400 600,400"/>
+    <rect x="600" y="392" width="60" height="16"/>
+    <polyline points="660,400 720,400 720,155"/>
+
+    <!-- GND WPI440 -->
+    <line x1="40" y1="280" x2="62" y2="280"/>
+    <line x1="62" y1="280" x2="62" y2="300"/>
+
+    <!-- ===== Prise OBD (droite) ===== -->
+    <path d="M794,84 l12,12 M806,84 l-12,12"/>     <!-- 16 -->
+    <path d="M794,149 l12,12 M806,149 l-12,12"/>   <!-- 7 -->
+    <path d="M794,244 l12,12 M806,244 l-12,12"/>   <!-- 5 -->
+    <polyline points="740,76 740,90 800,90"/>
+    <polyline points="800,250 760,250 760,270"/>
+  </g>
+
+  <!-- R6 : ajout (rouge) -->
+  <g stroke="#c00000" stroke-width="2.5" fill="none">
+    <polyline points="130,290 230,290 230,310"/>
+    <rect x="222" y="310" width="16" height="45" fill="#fff"/>
+    <line x1="230" y1="355" x2="230" y2="362"/>
+  </g>
+  
+  <g stroke="#c00000" stroke-width="2.5">
+    <line x1="218" y1="362" x2="242" y2="362"/>
+    <line x1="223" y1="367" x2="237" y2="367"/>
+    <line x1="228" y1="372" x2="232" y2="372"/>
+  </g>
+  <circle cx="130" cy="290" r="4.5" fill="#c00000"/>
+
+  <!-- points de jonction -->
+  <circle cx="334" cy="155" r="4" fill="#000"/>
+  <circle cx="554" cy="155" r="4" fill="#000"/>
+  <circle cx="720" cy="155" r="4" fill="#000"/>
+
+  <!-- masses / alimentations -->
+  <use href="#gnd" x="334" y="270"/>
+  <use href="#gnd" x="554" y="270"/>
+  <use href="#gnd" x="62" y="300"/>
+  <use href="#gnd" x="760" y="270"/>
+  <use href="#vcc" x="334" y="66"/>
+  <use href="#vcc" x="554" y="66"/>
+  <use href="#vcc" x="740" y="76"/>
+
+  <!-- ===== Textes ===== -->
+  <g font-weight="bold">
+    <text x="40" y="188">WPI440 TXD</text>
+    <text x="40" y="228">WPI440 RXD</text>
+    <text x="70" y="274">GND</text>
+  </g>
+  <text x="40" y="455" font-size="12">WPI440 (FT232RL) : cavalier sur 5 V</text>
+
+  <text x="200" y="185" text-anchor="middle">R1</text>
+  <text x="200" y="225" text-anchor="middle">10k</text>
+  <text x="430" y="185" text-anchor="middle">R5</text>
+  <text x="430" y="225" text-anchor="middle">10k</text>
+  <text x="630" y="385" text-anchor="middle">R2</text>
+  <text x="630" y="425" text-anchor="middle">10k</text>
+  <text x="300" y="102" text-anchor="end">R3</text>
+  <text x="300" y="118" text-anchor="end">10k</text>
+  <g fill="#c00000" text-anchor="end">
+    <text x="538" y="96" font-weight="bold">R4  1k ¼ W</text>
+    <text x="538" y="112">(10k à l'origine)</text>
+    <text x="538" y="128" font-size="11" font-weight="bold">obligatoire : avec 10k,</text>
+    <text x="538" y="142" font-size="11">le calculateur moteur</text>
+    <text x="538" y="156" font-size="11">Simtec ne répond pas</text>
+  </g>
+  <text x="285" y="240" text-anchor="end">Q1</text>
+  <text x="285" y="256" text-anchor="end">BC547</text>
+  <text x="505" y="240" text-anchor="end">Q2</text>
+  <text x="505" y="256" text-anchor="end">BC547</text>
+  <text x="334" y="45" text-anchor="middle">+12V</text>
+  <text x="554" y="45" text-anchor="middle">+12V</text>
+  <text x="740" y="55" text-anchor="middle">+12V</text>
+
+  <g fill="#c00000">
+    <text x="250" y="328" font-weight="bold">R6  4,7k</text>
+    <text x="250" y="345">(3,3k si cavalier 3,3 V)</text>
+    <text x="430" y="328">K à 12 V → RXD ≈ 12 × 4,7 / 14,7 ≈ 3,8 V</text>
+    <text x="430" y="345">K à 0 V  → RXD ≈ 0 V</text>
+  </g>
+
+  <g font-weight="bold">
+    <text x="815" y="95">+12V  broche 16</text>
+    <text x="815" y="160">K-LINE  broche 7</text>
+    <text x="815" y="255">GND  broche 5</text>
+  </g>
+  <text x="815" y="290" font-size="12">Prise OBD-II</text>
+  <text x="815" y="306" font-size="12">(16 broches)</text>
+</g>
+</svg>
