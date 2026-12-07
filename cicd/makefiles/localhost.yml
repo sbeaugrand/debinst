@@ -22,6 +22,7 @@
     - gitconfig
     - uncrustify
     - w3m
+    - t3highlight
     # Desktop roles
     - elpa-markdown
     - emacs

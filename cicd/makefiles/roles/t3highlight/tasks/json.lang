@@ -1,0 +1,6 @@
+# If the JSON is not indented: python3 -m json.tool file.json | t3highlight -l json
+format = 3
+
+%include = "def/json.lang"
+
+%highlight { use = "json" }

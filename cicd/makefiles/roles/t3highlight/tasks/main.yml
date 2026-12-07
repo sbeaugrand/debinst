@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------- #
+## \author Sebastien Beaugrand
+## \sa http://beaugrand.chez.com/
+## \copyright CeCILL 2.1 Free Software license
+# ---------------------------------------------------------------------------- #
+---
+- name: stat /usr/share/libt3highlight2/def
+  stat:
+    path: /usr/share/libt3highlight2/def
+  register: t3dir
+
+- name: t3highlight yaml json
+  when: t3dir.stat.isdir is defined and t3dir.stat.isdir
+  block:
+    - name: /usr/share/libt3highlight2/def/yaml.lang
+      copy:
+        src: def-yaml.lang
+        dest: /usr/share/libt3highlight2/def/yaml.lang
+      become: yes
+
+    - name: /usr/share/libt3highlight2/yaml.lang
+      copy:
+        src: yaml.lang
+        dest: /usr/share/libt3highlight2/yaml.lang
+      become: yes
+
+    - name: /usr/share/libt3highlight2/def/json.lang
+      copy:
+        src: def-json.lang
+        dest: /usr/share/libt3highlight2/def/json.lang
+      become: yes
+
+    - name: /usr/share/libt3highlight2/json.lang
+      copy:
+        src: json.lang
+        dest: /usr/share/libt3highlight2/json.lang
+      become: yes
+
+    - name: /usr/share/libt3highlight2/lang.map
+      blockinfile:
+        path: /usr/share/libt3highlight2/lang.map
+        marker: "# {mark} ANSIBLE MANAGED BLOCK yaml"
+        insertbefore: '^# This definition should be last, because it matches for any file in /etc'
+        block: |
+          %lang {
+            name = "YAML"
+            name-regex = "^(?i)yaml$"
+            file-regex = "(?i)\.yaml$"
+            lang-file = "yaml.lang"
+          }
+          %lang {
+            name = "YML"
+            name-regex = "^(?i)yml$"
+            file-regex = "(?i)\.yml$"
+            lang-file = "yaml.lang"
+          }
+      become: yes
+
+    - name: /usr/share/libt3highlight2/lang.map json
+      blockinfile:
+        path: /usr/share/libt3highlight2/lang.map
+        marker: "# {mark} ANSIBLE MANAGED BLOCK json"
+        insertbefore: '^# This definition should be last, because it matches for any file in /etc'
+        block: |
+          %lang {
+            name = "JSON"
+            name-regex = "^(?i)json$"
+            file-regex = "(?i)\.json$"
+            lang-file = "json.lang"
+          }
+      become: yes

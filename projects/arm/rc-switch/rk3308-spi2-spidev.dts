@@ -24,6 +24,10 @@
 			spidev@0 {
 				compatible = "rockchip,spidev", "armbian,spi-dev";
 				reg = <0>;
+				/* plafond seulement : SCLK = clk_spi2 / div (div pair >= 2)   */
+				/* clk_spi2 = dpll 1300 MHz / 12 = 108333334 Hz (arrondi haut) */
+				/* cat /sys/kernel/debug/clk/clk_spi2/clk_rate                 */
+				/* ex. rc-switch.py 382253 Hz => div 284 => 381455 Hz          */
 				spi-max-frequency = <50000000>;
 			};
 		};

@@ -1,0 +1,6 @@
+# Source : https://github.com/Giuliano69/t3highlight.git
+format = 3
+
+%include = "def/yaml.lang"
+
+%highlight { use = "yaml" }
