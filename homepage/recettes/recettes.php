@@ -127,30 +127,7 @@ function grepPos(&$tab, $str)
     return false;
 }
 
-// -------------------------------------------------------------------------- //
-// rayons
-// -------------------------------------------------------------------------- //
-$gRayons =
-    array('vin',
-          'conserve',
-          'épicerie',
-          'condiment',
-          'cuisine-du-monde',
-          'féculent',
-          'confiture',
-          'gâteau',
-          'pâtisserie',
-          'charcuterie',
-          'fromage',
-          'oeuf',
-          'lait',
-          'fruit',
-          'légume',
-          'viande',
-          'laitage',
-          'boulangerie',
-          'poisson',
-          'surgelé');
+require_once('commun.php');
 $gRayonsKeys = array();
 foreach($gRayons as $i => $r) {
     $gRayonsKeys[$r] = $i;
@@ -227,13 +204,6 @@ define('TYPE',    4);
 define('NOMBRE',  7);
 define('RECETTE', 9);
 define('TOTAL',   9);
-$MAX = array('le' => 4,
-             'fe' => 2,
-             'pa' => 2,
-             'ta' => 2,
-             'oe' => 2,
-             'pt' => 2,
-             'po' => 1);
 
 if        (isset($_POST['ch']) == true) {
     $ch = key($_POST['ch']);
@@ -431,6 +401,10 @@ print
 '<form method="post">'.
 '<input type="submit" name="liste" value="Liste" />'.
 '</form>'."\n";
+if (accesLocal()) {
+    print "</td><td>\n";
+    print '<a href="edition.php">Éditer les recettes</a>'."\n";
+}
 print "</td></tr></table>\n";
 if (isset($_POST['liste'])) {
     afficheListe();

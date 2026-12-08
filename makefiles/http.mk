@@ -18,11 +18,11 @@ endif
 http:
 	@grep -q "127.0.0.1 $(PROJECT)" /etc/hosts || \
 	echo "127.0.0.1 $(PROJECT)" | sudo /usr/bin/tee -a /etc/hosts >/dev/null
-	@sudo -b php -S $(PROJECT):8090 -f $(INDEX_HTML) -t $(shell pwd)
+	@php -S $(PROJECT):8090 -f $(INDEX_HTML) -t $(shell pwd) &
 	@sleep 1
 	@$(BROWSER) http://$(PROJECT):8090/$(INDEX_HTML) &
 	@echo
 	@echo "Type [enter] to quit "
 	@echo
 	@read ret
-	@sudo kill -2 `ps -C "php -S $(PROJECT)" -o pid=`
+	@kill -2 `ps -C "php -S $(PROJECT)" -o pid=`
