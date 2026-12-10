@@ -12,6 +12,6 @@ PROROOT = ..
 $(PROJECT).pdf: page.tex
 
 page.tex: liste-pr-.tex liste2page.awk
-	@cat $< | ./liste2page.awk - $(L) >$@
+	@sed 's/}%.*/}/' $< | ./liste2page.awk - $(L) >$@
 
 include $(PROROOT)/makefiles/pdf.mk

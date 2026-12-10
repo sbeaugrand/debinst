@@ -3,9 +3,11 @@
  * \author Sebastien Beaugrand
  * \sa http://beaugrand.chez.com/
  * \copyright CeCILL 2.1 Free Software license
- * \note 2 x DC56-11EWA (common cathode), segments a..g,dp on SEG_PIN..+7
+ * \note CC56-21SURKWA (common cathode), segments a..g,dp on SEG_PIN..+7
  *       (resistor on each segment), digit cathodes through NPN transistors
- *       (emitter to ground) on DIG_PIN..+3, digit 0 = tens of hours
+ *       (emitter to ground) on DIG_PIN0..3, digit 0 = tens of hours,
+ *       dp lights the upper dot of the colon with digit 2 and the lower
+ *       dot with digit 3
  ******************************************************************************/
 #include <string.h>
 #include <hardware/sync.h>
@@ -13,9 +15,13 @@
 #include "clock.h"
 
 #define SEG_PIN 0
-#define DIG_PIN 8
+#define DIG_PIN0 8
+#define DIG_PIN1 9
+#define DIG_PIN2 26
+#define DIG_PIN3 27
 #define SEG_MASK (0xffu << SEG_PIN)
-#define DIG_MASK (0x0fu << DIG_PIN)
+#define DIG_MASK \
+    (1u << DIG_PIN0 | 1u << DIG_PIN1 | 1u << DIG_PIN2 | 1u << DIG_PIN3)
 #define MUX_PERIOD_US 2500  // 100 Hz per digit
 
 #define NTP_SERVER 162, 159, 200, 1  // time.cloudflare.com (anycast)
@@ -109,9 +115,10 @@ updateDigits(uint8_t segs[4])
     int hour, min, sec;
     localTime((time_us_64() + gOffsetUs) / 1000000, &hour, &min, &sec);
     segs[0] = hour >= 10 ? gFont[hour / 10] : 0;
-    segs[1] = gFont[hour % 10] | ((sec & 1) ? SEG_DP : 0);
-    segs[2] = gFont[min / 10];
-    segs[3] = gFont[min % 10];
+    uint8_t colon = (sec & 1) ? SEG_DP : 0;
+    segs[1] = gFont[hour % 10];
+    segs[2] = gFont[min / 10] | colon;
+    segs[3] = gFont[min % 10] | colon;
 }
 
 /******************************************************************************!
@@ -122,6 +129,9 @@ mux(repeating_timer_t* rt)
 {
     static uint digit = 0;
     static uint8_t segs[4];
+    static const uint32_t digMask[4] = {
+        1u << DIG_PIN0, 1u << DIG_PIN1, 1u << DIG_PIN2, 1u << DIG_PIN3
+    };
 
     (void) rt;
     gpio_put_masked(DIG_MASK, 0);
@@ -129,7 +139,7 @@ mux(repeating_timer_t* rt)
         updateDigits(segs);
     }
     gpio_put_masked(SEG_MASK, (uint32_t) segs[digit] << SEG_PIN);
-    gpio_put_masked(DIG_MASK, 1u << (DIG_PIN + digit));
+    gpio_put_masked(DIG_MASK, digMask[digit]);
     digit = (digit + 1) & 3;
     return true;
 }

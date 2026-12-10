@@ -3,6 +3,11 @@
 ## \author Sebastien Beaugrand
 ## \sa http://beaugrand.chez.com/
 ## \copyright CeCILL 2.1 Free Software license
+## \note terminal1> sudo homectl create mutt --disk-size=500M
+##       terminal1> su mutt
+##            mutt> vi .muttinstrc
+##       terminal2> ./0install.sh --root install-op-/install-op-mutt.sh
+##       terminal2> sudo cp -i bin/mutt.sh /home/mutt/
 # ---------------------------------------------------------------------------- #
 # Deplacer un ensemble de courriels avec mutt :
 #  T ;C? ;d
@@ -246,8 +251,7 @@ fi
 # ---------------------------------------------------------------------------- #
 # bashrc
 # ---------------------------------------------------------------------------- #
-file=$muttHome/.bashrc
-if notGrep "XAUTHORITY" $file; then
-    echo "test -f ~/.Xauthority && export XAUTHORITY=~/.Xauthority" >>$file
+if ! diff /root/.bashrc $muttHome/.bashrc >/dev/null; then
+    cp -i /root/.bashrc $muttHome/.bashrc
+    chown $muttUser:$muttUser $muttHome/.bashrc
 fi
-source install-ob-/install-02-bashrc.sh

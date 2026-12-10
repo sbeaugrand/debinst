@@ -18,13 +18,16 @@ BEGIN {
     t2 = 0;
     state = 0;
 } {
-    if (state == 0 && substr($2, 1, 5) == "-----") {
+    if (state == 0 && match($1, "# BOM") > 0) {
         state = 1;
         print $0;
-    } else if (state != 1) {
+    } else if (state == 1 && substr($2, 1, 5) == "-----") {
+        state = 2;
+        print $0;
+    } else if (state != 2) {
         print $0;
     } else if (length($2) == 0) {
-        state = 2;
+        state = 3;
         print $0;
     } else if (substr($2, 0, 7) == "==Total") {
         printf "|%s|%6.2f|%s|%6.2f|\n",$2,t1,$4,t2;

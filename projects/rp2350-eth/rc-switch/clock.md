@@ -1,7 +1,8 @@
 # Horloge NTP
 
-Affichage de l'heure sur 2 afficheurs 7 segments doubles DC56-11EWA
-(cathode commune), heure récupérée par NTP via le CH9120.
+Affichage de l'heure sur un afficheur 7 segments 4 chiffres
+CC56-21SURKWA (Kingbright, cathode commune, datasheet
+`0900766b813c8668.pdf`), heure récupérée par NTP via le CH9120.
 
 ## Compilation
 ```sh
@@ -34,29 +35,43 @@ les fonctions et variables de `CH9120.c` qu'il utilise.
 - **Heure de Paris :** UTC+1, heure d'été du dernier dimanche de mars au
   dernier dimanche d'octobre (1 h UTC). Calcul comparé à
   `TZ=Europe/Paris` toutes les ~30 min de 2000 à 2100 : aucun écart.
-- **Affichage :** `HH MM`, sans zéro devant les heures, le point décimal
-  du 2ᵉ chiffre clignote à la seconde. `----` tant qu'aucune synchro n'a
+- **Affichage :** `HH:MM`, sans zéro devant les heures, les deux points
+  clignotent à la seconde. `----` tant qu'aucune synchro n'a
   réussi. Le multiplexage tourne sur interruption timer (2,5 ms par
   chiffre) et continue pendant l'émission radio.
 
 ## Câblage
-Numéros de GPIO modifiables avec `SEG_PIN` et `DIG_PIN` dans `clock.c`.
+Numéros de GPIO modifiables avec `SEG_PIN` et `DIG_PIN0` … `DIG_PIN3`
+dans `clock.c` (GP10 et GP11 ne sont pas sortis sur la carte, d'où GP26
+et GP27 pour les deux derniers chiffres).
 
-| Fonction                                         | GPIO                                     |
-|--------------------------------------------------|------------------------------------------|
-| segments a b c d e f g dp                        | GP0 … GP7 (actif haut), avec résistance  |
-| cathodes chiffres 1 à 4 (dizaines h → unités min) | GP8 … GP11, chacun vers un NPN          |
+| Fonction       | Broche afficheur | GPIO                          |
+|----------------|------------------|-------------------------------|
+| segment a      | 11               | GP0, via résistance           |
+| segment b      | 7                | GP1, via résistance           |
+| segment c      | 4                | GP2, via résistance           |
+| segment d      | 2                | GP3, via résistance           |
+| segment e      | 1                | GP4, via résistance           |
+| segment f      | 10               | GP5, via résistance           |
+| segment g      | 5                | GP6, via résistance           |
+| dp (deux points) | 3              | GP7, via résistance           |
+| cathode Dig1 (dizaines h) | 12    | GP8, via NPN                  |
+| cathode Dig2 (unités h)   | 9     | GP9, via NPN                  |
+| cathode Dig3 (dizaines min) | 8   | GP26, via NPN                 |
+| cathode Dig4 (unités min) | 6     | GP27, via NPN                 |
 
-- **Segments :** chaque segment est relié en parallèle sur les 4 chiffres.
-  Résistance d'environ 220 Ω par segment (~5 mA crête, 40 mA au total
-  avec 8 segments allumés). Sortance des GPIO réglée à 8 mA.
-- **Transistors :** un NPN par chiffre (BC547 ou 2N3904), émetteur à la
-  masse, collecteur sur la cathode commune, base reliée au GPIO par
-  2,2 kΩ.
+- **Segments :** déjà reliés en parallèle sur les 4 chiffres à
+  l'intérieur de l'afficheur. Résistance de 220 Ω par segment : avec
+  Vf ≈ 1,85 V (Hyper Red), ~6 mA crête par segment, ~50 mA au total avec
+  8 segments allumés, soit ~1,5 mA moyen (rapport cyclique 1/4).
+  Sortance des GPIO réglée à 8 mA.
+- **Deux points :** la broche 3 allume le point du haut (DP5) avec Dig3
+  et celui du bas (DP6) avec Dig4. Les points décimaux DP1 à DP4 ne sont
+  pas câblés.
+- **Transistors :** un BC337 par chiffre, émetteur à la masse,
+  collecteur sur la cathode commune, base reliée au GPIO par 2,2 kΩ
+  (~1,2 mA de base, largement saturé pour 50 mA).
 
 ## À savoir
 - **EEPROM du CH9120 :** sa bibliothèque enregistre la configuration en
   EEPROM à chaque changement de mode, soit 2 écritures par jour.
-- **DC56-11EWA :** vérifier sur la datasheet si les segments des deux
-  chiffres sont reliés en interne. Sinon, relier soi-même les broches de
-  même segment aux mêmes GPIO.

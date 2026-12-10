@@ -115,25 +115,13 @@
     regexp: '^Exec=.*'
     replace: 'Exec=emacs %F'
 
-- name: keybindings
+# La touche XF86Calculator est deja liee par media-keys a
+# default-applications/calculator/exec : un raccourci personnalise sur la
+# meme touche entre en conflit (l'un ou l'autre gagne selon la session).
+- name: calculator
   community.general.dconf:
-    key: /org/cinnamon/desktop/keybindings/custom-list
-    value: "['custom0']"
-
-- name: qalculate binding
-  community.general.dconf:
-    key: /org/cinnamon/desktop/keybindings/custom-keybindings/custom0/binding
-    value: "['Calculator']"
-
-- name: qalculate command
-  community.general.dconf:
-    key: /org/cinnamon/desktop/keybindings/custom-keybindings/custom0/command
-    value: "'qalculate'"
-
-- name: qalculate name
-  community.general.dconf:
-    key: /org/cinnamon/desktop/keybindings/custom-keybindings/custom0/name
-    value: "'qalculate'"
+    key: /org/cinnamon/desktop/applications/calculator/exec
+    value: "'qalculate-gtk'"
 
 - name: screensaver
   community.general.dconf:

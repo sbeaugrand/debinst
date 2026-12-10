@@ -42,14 +42,14 @@ tunnel:
 php:
 	@grep -q "127.0.0.1 $(PROJECT)" /etc/hosts || \
 	echo "127.0.0.1 $(PROJECT)" | sudo /usr/bin/tee -a /etc/hosts >/dev/null
-	@sudo -b php -S $(PROJECT):8888 -f client.php -t $(shell pwd)
+	@php -S $(PROJECT):8888 -f client.php -t $(shell pwd) &
 	@sleep 2
 	@$(BROWSER) http://$(PROJECT):8888/client.php &
 	@echo
 	@echo "Type [enter] to quit "
 	@echo
 	@read ret
-	@sudo kill -2 `ps -C "php -S $(PROJECT)" -o pid=`
+	@kill -2 `ps -C "php -S $(PROJECT)" -o pid=`
 
 # ---------------------------------------------------------------------------- #
 # tests
