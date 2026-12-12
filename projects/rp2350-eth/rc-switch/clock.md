@@ -18,7 +18,8 @@ Sans `-DNTP_CLOCK=ON`, le firmware rc-switch est inchangé.
 - `main.c` : sous `#ifdef NTP_CLOCK`, synchro au démarrage puis toutes
   les 24 h, nouvel essai au bout de 60 s en cas d'échec.
 - `CMakeLists.txt` : option `NTP_CLOCK` (ajoute `clock.c` et la
-  définition `NTP_CLOCK`).
+  définition `NTP_CLOCK`), et `NTP_SERVER` pour changer de serveur.
+- `ntpd-test.py` : mini serveur NTP de test pour le dépannage.
 
 Le répertoire `../CH9120` n'est pas modifié : `clock.c` déclare lui-même
 les fonctions et variables de `CH9120.c` qu'il utilise.
@@ -29,7 +30,8 @@ les fonctions et variables de `CH9120.c` qu'il utilise.
   en TCP serveur. Le service rc-switch est donc coupé quelques secondes une
   fois par jour.
 - **Serveur NTP :** le CH9120 ne fait pas de DNS, l'IP est fixe :
-  time.cloudflare.com (`162.159.200.1`), modifiable avec `NTP_SERVER`.
+  time.cloudflare.com (`162.159.200.1`), modifiable à la compilation avec
+  `-DNTP_SERVER=a,b,c,d`.
 - **Entre deux synchros :** l'heure est tenue par le timer du RP2350, à
   partir du décalage mesuré.
 - **Heure de Paris :** UTC+1, heure d'été du dernier dimanche de mars au
@@ -72,6 +74,33 @@ et GP27 pour les deux derniers chiffres).
   collecteur sur la cathode commune, base reliée au GPIO par 2,2 kΩ
   (~1,2 mA de base, largement saturé pour 50 mA).
 
+## PCB
+Projet KiCad 9 dans `kicad/` (`clock.kicad_sch`, `clock.kicad_pcb`), simple
+face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 58,42 × 76,2 mm,
+4 trous M3. Pastilles sur la grille de 2,54 mm, pistes sur la grille de
+1,27 mm avec des angles à 45°. Typon et sérigraphie : `cd kicad && make`
+(kibot).
+
+- **Module :** RP2350-ETH couché, USB-C à gauche, RJ45 sur le bord droit,
+  à monter sur barrettes femelles : des pistes passent sous le module.
+  Empreinte et symbole propres au projet (`clock.pretty`,
+  `clock.kicad_sym`). Les autres empreintes viennent de `common`.
+- **Afficheur** en haut. R1 à R8 (220 Ω) entre l'afficheur et le module,
+  Q1 et Q2 à gauche, Q3 et Q4 à droite avec R9 à R12 (2,2 kΩ).
+- **Sans strap :** les croisements passent entre les pastilles des
+  résistances (GP5 sous R2 à R5, et sous R8, R10 et R12).
+- **R1 à R6** au pas de 2,54 mm : prendre des résistances de
+  1/4 W de petit diamètre (≤ 2,3 mm) ou de 1/6 W.
+- **J1 :** émetteur 433 MHz de rc-switch, `-` = GND, `D` = GP22.
+  L'émetteur est alimenté en 12 V externe, masse commune avec la carte.
+- **GND :** les broches GND 17 et 22 du module (côté GP) ne sont pas
+  câblées, elles sont reliées aux broches 3 et 8 dans le module.
+
 ## À savoir
 - **EEPROM du CH9120 :** sa bibliothèque enregistre la configuration en
   EEPROM à chaque changement de mode, soit 2 écritures par jour.
+- **Dépannage (`----` permanent) :** compiler avec
+  `-DNTP_SERVER=192,168,1,10` (IP du PC) et lancer sur le PC
+  `sudo python3 -I ntpd-test.py`, qui affiche chaque requête reçue. Si l'heure s'affiche, la carte fonctionne et le blocage est
+  sur la box. Cas rencontré le 2026-12-12 : le service UPnP de la Freebox
+  était activé. Après l'avoir désactivé, la synchro est revenue.

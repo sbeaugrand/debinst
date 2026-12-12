@@ -22,6 +22,9 @@ option(NTP_CLOCK "7-segment display of NTP time" OFF)
 if(NTP_CLOCK)
     target_sources(main PRIVATE clock.c)
     target_compile_definitions(main PRIVATE NTP_CLOCK)
+    if(NTP_SERVER)  # ex. -DNTP_SERVER=192,168,1,10
+        target_compile_definitions(main PRIVATE "NTP_SERVER=${NTP_SERVER}")
+    endif()
 endif()
 
 pico_enable_stdio_usb(main 1)

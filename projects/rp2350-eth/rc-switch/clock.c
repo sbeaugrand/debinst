@@ -24,7 +24,9 @@
     (1u << DIG_PIN0 | 1u << DIG_PIN1 | 1u << DIG_PIN2 | 1u << DIG_PIN3)
 #define MUX_PERIOD_US 2500  // 100 Hz per digit
 
-#define NTP_SERVER 162, 159, 200, 1  // time.cloudflare.com (anycast)
+#ifndef NTP_SERVER
+# define NTP_SERVER 162, 159, 200, 1  // time.cloudflare.com (anycast)
+#endif
 #define NTP_PORT 123
 #define NTP_UNIX_OFFSET 2208988800u
 #define NTP_TIMEOUT_US 2000000
