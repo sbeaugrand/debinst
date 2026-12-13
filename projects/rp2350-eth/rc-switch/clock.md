@@ -63,16 +63,21 @@ et GP27 pour les deux derniers chiffres).
 | cathode Dig4 (unités min) | 6     | GP27, via NPN                 |
 
 - **Segments :** déjà reliés en parallèle sur les 4 chiffres à
-  l'intérieur de l'afficheur. Résistance de 220 Ω par segment : avec
-  Vf ≈ 1,85 V (Hyper Red), ~6 mA crête par segment, ~50 mA au total avec
-  8 segments allumés, soit ~1,5 mA moyen (rapport cyclique 1/4).
+  l'intérieur de l'afficheur. Résistance de 220 Ω ou 330 Ω par segment,
+  avec Vf ≈ 1,85 V (Hyper Red) et un rapport cyclique de 1/4 :
+  - 220 Ω : ~6 mA crête par segment, ~50 mA au total avec 8 segments
+    allumés, soit ~1,5 mA moyen ;
+  - 330 Ω : ~4 mA crête par segment, ~33 mA au total, soit ~1 mA moyen
+    (environ un tiers moins lumineux).
+
   Sortance des GPIO réglée à 8 mA.
 - **Deux points :** la broche 3 allume le point du haut (DP5) avec Dig3
   et celui du bas (DP6) avec Dig4. Les points décimaux DP1 à DP4 ne sont
   pas câblés.
 - **Transistors :** un BC337 par chiffre, émetteur à la masse,
   collecteur sur la cathode commune, base reliée au GPIO par 2,2 kΩ
-  (~1,2 mA de base, largement saturé pour 50 mA).
+  (~1,2 mA de base, largement saturé pour 50 mA ; valeur inchangée avec
+  330 Ω sur les segments).
 
 ## PCB
 Projet KiCad 9 dans `kicad/` (`clock.kicad_sch`, `clock.kicad_pcb`), simple
@@ -85,8 +90,8 @@ face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 58,42 × 76,2 mm,
   à monter sur barrettes femelles : des pistes passent sous le module.
   Empreinte et symbole propres au projet (`clock.pretty`,
   `clock.kicad_sym`). Les autres empreintes viennent de `common`.
-- **Afficheur** en haut. R1 à R8 (220 Ω) entre l'afficheur et le module,
-  Q1 et Q2 à gauche, Q3 et Q4 à droite avec R9 à R12 (2,2 kΩ).
+- **Afficheur** en haut. R1 à R8 (220 Ω ou 330 Ω) entre l'afficheur et
+  le module, Q1 et Q2 à gauche, Q3 et Q4 à droite avec R9 à R12 (2,2 kΩ).
 - **Sans strap :** les croisements passent entre les pastilles des
   résistances (GP5 sous R2 à R5, et sous R8, R10 et R12).
 - **R1 à R6** au pas de 2,54 mm : prendre des résistances de
@@ -101,6 +106,7 @@ face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 58,42 × 76,2 mm,
   EEPROM à chaque changement de mode, soit 2 écritures par jour.
 - **Dépannage (`----` permanent) :** compiler avec
   `-DNTP_SERVER=192,168,1,10` (IP du PC) et lancer sur le PC
-  `sudo python3 -I ntpd-test.py`, qui affiche chaque requête reçue. Si l'heure s'affiche, la carte fonctionne et le blocage est
-  sur la box. Cas rencontré le 2026-12-12 : le service UPnP de la Freebox
-  était activé. Après l'avoir désactivé, la synchro est revenue.
+  `sudo python3 -I ntpd-test.py`, qui affiche chaque requête reçue. Si
+  l'heure s'affiche, la carte fonctionne et le blocage est sur la box.
+  Cas rencontré le 2026-12-12 : le service UPnP de la Freebox était
+  activé. Après l'avoir désactivé, la synchro est revenue.

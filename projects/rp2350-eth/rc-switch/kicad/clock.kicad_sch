@@ -815,7 +815,7 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no)))
-	(text "Horloge NTP : afficheur multiplexe, GP0..GP7 = segments a..g,dp (220 R),\nGP8, GP9, GP26, GP27 = chiffres 1..4 (BC337, base 2.2k).\nJ1 : emetteur 433 MHz de rc-switch (GND, DATA = GP22), alimente en 12 V externe."
+	(text "Horloge NTP : afficheur multiplexe, GP0..GP7 = segments a..g,dp (220 ou 330 R),\nGP8, GP9, GP26, GP27 = chiffres 1..4 (BC337, base 2.2k).\nJ1 : emetteur 433 MHz de rc-switch (GND, DATA = GP22), alimente en 12 V externe."
 		(exclude_from_sim no)
 		(at 20.32 185.42 0)
 		(effects
