@@ -910,3 +910,26 @@ content-loader.com
 pleasantmelon.pro
 specialllama.com
 merequartz.com
+# ---------------------------------------------------------------------------- #
+# Ajouts du 2026-12-13
+# ---------------------------------------------------------------------------- #
+# == Mesure d'audience et DMP ==
+statcounter.com
+cxense.com
+anonymous.qub.ca
+# == Regie video ==
+viralize.tv
+# == Telemetrie de lecteurs video et de CDN ==
+metrics.brightcove.com
+metrics-bunny.net
+rum-metrics.bunny.net
+edgezone-*.bunnyinfra.net
+notify.bugsnag.appstore.a2z.com
+# == Prospectus numeriques (pub et collecte) ==
+p.flipp.com
+flippback.com
+data.shopfully.com
+# == Role inconnu, deuxieme releve ==
+fo.iemiq.com
+connect.museagent.com
+www.infinitevisibility7.com

@@ -58,7 +58,12 @@ Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il 
 - **`tirokdo.com`** (jeux-concours qui collectent des données personnelles pour le marketing) et **`content-loader.com`** (44 requêtes, rôle inconnu, probablement un chargeur de pub sur les sites de jeux) : bloqués le 2026-12-06.
 - **IDFM** : `iledefrance-mobilites.fr` et Wizway (passe Navigo sur le téléphone) autorisés le 2026-12-06.
 - **Musique et vidéo** : Deezer (`deezer.com`, `dzcdn.net`) et Dailymotion (`dailymotion.com`, `dmcdn.net`, ses régies `dmads` et `dmxleo` restent bloquées) autorisés le 2026-12-06.
-- **Noms techniques AWS** (`execute-api`, `lambda-url…on.aws`, `awsglobalaccelerator`) : masqués dans le rapport par des motifs ancrés, comme CloudFront.
+- **Noms techniques AWS** (`execute-api`, `lambda-url…on.aws`, `awsglobalaccelerator`) : masqués dans le rapport par des motifs ancrés, comme CloudFront. Le 2026-12-13, `cognito-identity.*.amazonaws.com` (authentification des applis, vu avec Swile) s'y ajoute.
+- **Lecteurs vidéo Brightcove et Bunny** : autorisés le 2026-12-13. Leur télémétrie est bloquée : `metrics.brightcove.com`, `metrics-bunny.net`, `rum-metrics.bunny.net` et les sondes de latence `edgezone-*.bunnyinfra.net` (une centaine de noms, une par région), comme les sondes de Facebook et de Microsoft.
+- **Mesure d'audience et régies** : StatCounter, Cxense (Piano), la régie vidéo Viralize, l'identifiant `anonymous.qub.ca` de Québecor, le rapport de plantage Bugsnag de l'Amazon Appstore, ainsi que Flipp et ShopFully (prospectus numériques, probablement servis par Samsung News) : bloqués le 2026-12-13.
+- **NTP** : `time-a.nist.gov`, `clock.via.net` et `hshh.org` (t1 à t3) autorisés le 2026-12-13, 8 requêtes chacun. Ils viennent probablement d'un client NTP du réseau (horloge rc-switch ou ntpd-test.py).
+- **Swile** (titres-restaurant : `swile.co`, son support Zendesk `lunchr` et le chat `ada.support`), **Family Link** (`kidsmanagement-pa`), **Samsung Knox Matrix** et **VTech** (`vtechda.com`, appareils pour enfants) : autorisés le 2026-12-13.
+- **`fo.iemiq.com`** et **`connect.museagent.com`** : bloqués le 2026-12-13, deuxième relevé (règle notée le 2026-12-06). Même chose pour `www.infinitevisibility7.com`, d'allure douteuse.
 
 ## Historique
 
@@ -70,15 +75,16 @@ Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il 
 | 2026-11-15 | 1 468 (344 noms) | 83 (37 noms, 94 % classées) | Ezoic, Qihoo 360, Hotjar, ShareThis, Outbrain (images) bloqués. Telegram, les distributions CloudFront anonymes, beaucoup de sites marchands et de sites sur l'audition autorisés. |
 | 2026-11-22 | 430 (184 noms) | 26 (17 noms, 94 % classées, simulé) | Tealium et GTM côté serveur, Utiq, Smartlook, sondes Microsoft, anti-adblock à noms aléatoires, Branch/Mailjet, faux jsdelivr bloqués. École (Kahoot, Jamf, Okta), Orange, Free et boutiques autorisés. |
 | 2026-12-06 | 580 (189 noms) sur deux semaines | 31 (15 noms, 95 % classées, simulé) | Tirokdo, `content-loader.com`, régies des sites de jeux, synchronisation d'identifiants, Segment, Iterable, Screeb, Survicate, Matomo Cloud, Yandex UaaS et les trois services Google inconnus bloqués. Deezer, Dailymotion, IDFM, sites de jeux, applis Shopify autorisés. |
+| 2026-12-13 | 778 (198 noms), dont environ 250 pour les sondes `edgezone-*.bunnyinfra.net` | 54 (2 noms, 93 % classées, simulé) | StatCounter, Cxense, Viralize, télémétrie Brightcove et Bunny, Flipp, ShopFully, Bugsnag (Amazon Appstore), iemiq et museagent bloqués. Swile, NTP, Family Link, VTech, Brightcove, Bunny Stream, Fandom et sites One Piece autorisés. |
 
 ## À décider ou à identifier
 
-Restants du relevé du 2026-12-06 (simulation avec les suggestions appliquées) :
+Restants du relevé du 2026-12-13 (simulation avec les suggestions appliquées) :
 
-- `polarbyte.com` (`cdn`, `events`) et `a.flower-byte.com` : probablement de l'adtech, pas confirmé.
-- `prod-ugap.ready2tap.eu` : peut-être lié aux titres de transport sur téléphone (vu avec IDFM et Wizway). Ne pas bloquer sans vérifier.
-- `s-install.avcdn.net` : installeur d'Avast ou AVG. Antivirus légitime, mais il faut savoir sur quel appareil il a été installé (comme pour Qihoo 360).
-- `consentag.eu` (4), `fo.iemiq.com` (4), `hostels.assd.com` (6), `connect.museagent.com` (3), `api.sve.cc`, `cdn.506.io`, `drrv.co`, `img-cache.net` : rôle inconnu, peu de requêtes. À bloquer s'ils reviennent (sauf `img-cache.net`, déjà vu et ignoré).
+- `www.google.cn` (34) : déjà redirigé vers le safe search par la règle `www.google.*` de cloaking-rules.txt. Ce nom sert surtout de test de connectivité (`generate_204`) aux applis chinoises et aux clients proxy ou VPN (Clash, v2rayNG…). Chercher l'appareil qui l'interroge.
+- `x.thecatmachine.com` (20) : rôle inconnu. À bloquer s'il revient.
+
+Toujours ouverts depuis le 2026-12-06 (absents de ce relevé) : `polarbyte.com` et `a.flower-byte.com` (adtech probable), `prod-ugap.ready2tap.eu` (titres de transport ?), `s-install.avcdn.net` (installeur Avast ou AVG, chercher l'appareil), `consentag.eu`, `hostels.assd.com`, `api.sve.cc`, `cdn.506.io`, `drrv.co`.
 
 ## Pistes hors de ce répertoire
 
@@ -87,7 +93,7 @@ Restants du relevé du 2026-12-06 (simulation avec les suggestions appliquées) 
 
 ## Procédure pour la prochaine fois
 
-1. Copier dans blocked-names.txt les sections de deny-suggest.txt qui ne s'y trouvent pas encore. Tout ce qui précède « Ajouts du 2026-12-06 » y est déjà, il ne reste donc que cette dernière section à copier. Pour le vérifier : `grep -v '^#' deny-suggest.txt | grep -vxF -f /etc/dnscrypt-proxy/blocked-names.txt`.
+1. Copier dans blocked-names.txt les sections de deny-suggest.txt qui ne s'y trouvent pas encore. Toutes les sections jusqu'à « Ajouts du 2026-12-13 » incluse y sont déjà (vérifié le 2026-12-14). Pour le vérifier : `grep -v '^#' deny-suggest.txt | grep -vxF -f /etc/dnscrypt-proxy/blocked-names.txt`.
 2. Copier allow-suggest.in à la fin d'allow.in (depuis le 2026-12-06, Claude modifie directement allow.in et il n'y a plus d'allow-suggest.in).
 3. Redémarrer dnscrypt-proxy, attendre une semaine, puis lancer `make S=1w > check-1w.out`.
 4. Demander à Claude d'affiner à partir de ce fichier, de `check-1w.out`.

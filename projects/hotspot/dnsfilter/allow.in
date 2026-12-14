@@ -757,3 +757,55 @@ as8677.net # noms techniques, impossibles a classer
 [ ]a[0-9a-f]\{16\}.awsglobalaccelerator.com.$
 [ ][a-z0-9]\{10\}.execute-api.[a-z0-9-]*.amazonaws.com.$
 [ ][a-z0-9]\{32\}.lambda-url.[a-z0-9-]*.on.aws.$
+# ---------------------------------------------------------------------------- #
+# Ajouts du 2026-12-13
+# ---------------------------------------------------------------------------- #
+api.knox-matrix.com # Samsung Knox
+fcmregistrations.googleapis.com # notifications push (FCM)
+kidsmanagement-pa.googleapis.com # Google Family Link
+samsungnewsapi.picks.my # Samsung News
+api.amazon.fr # appli Amazon
+vtechda.com # VTech (appareils pour enfants)
+[ ]time-a.nist.gov.$ # serveurs NTP
+[ ]clock.via.net.$
+hshh.org.$
+swile.co # Swile (titres-restaurant)
+lunchr.zendesk.com
+ada.support # chat du support Swile
+[ ]cognito-identity.[a-z0-9-]*.amazonaws.com.$ # authentification AWS des applis
+[ ]www.mailjet.com.$ # site (mj.am reste bloque)
+content.rss.com # podcasts
+api.brightcove.com # lecteur video Brightcove (metrics y est bloque)
+players.brightcove.net
+boltdns.net
+video.bunnycdn.com # lecteur video Bunny (metriques et sondes bloquees)
+player.mediadelivery.net
+b-cdn.net
+fonts.bunny.net
+numeridanse.com # videos de danse
+quebecormedia.com # medias quebecois (anonymous.qub.ca y est bloque)
+consentement.quebecor.com # bandeau cookies
+fandom.com # wikis (One Piece...)
+wikia.nocookie.net
+devilfruit.io
+crunchyroll.com
+redditmedia.com
+redditstatic.com
+www.msn.com
+baike.baidu.com
+gamerant.com
+gamerantimages.com
+cbrimages.com
+fictionhorizon.com
+fragster.com
+vecteezy.com
+www.fnac.com
+geometrylitepc.net # jeu Geometry Dash
+rawcdn.githack.com
+japandco.net # boutiques manga et goodies
+jumpichiban.com
+lafrikileria.com
+chibi-akihabara.com
+kyodai-et-aniki.com
+abystyle.com
+lesacdechips.com
