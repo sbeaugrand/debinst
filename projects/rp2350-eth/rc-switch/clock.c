@@ -3,8 +3,9 @@
  * \author Sebastien Beaugrand
  * \sa http://beaugrand.chez.com/
  * \copyright CeCILL 2.1 Free Software license
- * \note CC56-21SURKWA (common cathode), segments a..g,dp on SEG_PIN..+7
- *       (resistor on each segment), digit cathodes through NPN transistors
+ * \note CC56-21SURKWA (common cathode), segments dp,g..a on SEG_PIN..+7
+ *       (a on SEG_PIN+7 for the PCB routing, resistor on each segment),
+ *       digit cathodes through NPN transistors
  *       (emitter to ground) on DIG_PIN0..3, digit 0 = tens of hours,
  *       dp lights the upper dot of the colon with digit 2 and the lower
  *       dot with digit 3
@@ -17,8 +18,8 @@
 #define SEG_PIN 0
 #define DIG_PIN0 8
 #define DIG_PIN1 9
-#define DIG_PIN2 26
-#define DIG_PIN3 27
+#define DIG_PIN2 27
+#define DIG_PIN3 26
 #define SEG_MASK (0xffu << SEG_PIN)
 #define DIG_MASK \
     (1u << DIG_PIN0 | 1u << DIG_PIN1 | 1u << DIG_PIN2 | 1u << DIG_PIN3)
@@ -34,8 +35,8 @@
 
 #define TZ_OFFSET 3600  // CET, CEST with european rules
 
-#define SEG_DP    0x80
-#define SEG_MINUS 0x40
+#define SEG_DP    0x01
+#define SEG_MINUS 0x02  // segment g
 
 // Variables and functions of CH9120.c not declared in CH9120.h
 extern UCHAR CH9120_Mode;
@@ -48,7 +49,7 @@ void CH9120_SetTargetIP(UCHAR ip[]);
 void CH9120_SetTargetPort(UWORD port);
 
 static const uint8_t gFont[10] = {
-    0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f
+    0xfc, 0x60, 0xda, 0xf2, 0x66, 0xb6, 0xbe, 0xe0, 0xfe, 0xf6
 };
 
 static volatile bool gSynced = false;

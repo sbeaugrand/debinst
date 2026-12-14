@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------------- #
 RDIR = ../../../../cicd
 CONFIG = $(RDIR)/makefiles/kibot.yaml
+TEXINPUTS = $(RDIR)/kicad:
 
 .PHONY: all
 all:\
@@ -14,6 +15,7 @@ all:\
  build/clock-F_SilkS.pdf\
  build/clockSchema.pdf\
  clockPcb.svg\
+ clock.pdf
 
 %Pcb.svg: build/%-pcb.svg
 	$(call scale,2,$@,$<)

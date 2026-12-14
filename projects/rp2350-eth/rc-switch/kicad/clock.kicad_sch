@@ -951,21 +951,21 @@
 		(uuid "ba554fa1-94dc-481c-be88-ea16e24c63f0"))
 	(wire
 		(pts
-			(xy 48.26 80.01)
-			(xy 45.72 80.01))
+			(xy 78.74 80.01)
+			(xy 81.28 80.01))
 		(stroke
 			(width 0)
 			(type default))
 		(uuid "33a203d4-7e3c-453e-ad3c-f5b4665048c1"))
 	(label "GND"
-		(at 45.72 80.01 180)
+		(at 81.28 80.01 0)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
+			(justify left bottom))
 		(uuid "24c8deb1-19e5-45a6-9c87-f46b4ff95370"))
 	(no_connect
-		(at 78.74 80.01)
+		(at 48.26 80.01)
 		(uuid "9c0cb91b-560f-429f-8736-d52672c3d509"))
 	(no_connect
 		(at 48.26 82.55)
@@ -1041,21 +1041,21 @@
 		(uuid "4acbb2a6-3e27-455b-a289-792906a7d669"))
 	(wire
 		(pts
-			(xy 48.26 92.71)
-			(xy 45.72 92.71))
+			(xy 78.74 92.71)
+			(xy 81.28 92.71))
 		(stroke
 			(width 0)
 			(type default))
 		(uuid "0f975f2c-c72d-4a5e-9779-95c8222a545c"))
 	(label "GND"
-		(at 45.72 92.71 180)
+		(at 81.28 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
+			(justify left bottom))
 		(uuid "bd05aa7c-a5db-4f7e-a65b-f443df924ddd"))
 	(no_connect
-		(at 78.74 92.71)
+		(at 48.26 92.71)
 		(uuid "f9db1a7b-af9e-4098-b4cc-f566709ee27a"))
 	(wire
 		(pts
@@ -1465,7 +1465,7 @@
 			(width 0)
 			(type default))
 		(uuid "341aca23-642a-4c75-9739-9a102ad8bdae"))
-	(label "GP0"
+	(label "GP7"
 		(at 158.75 45.72 180)
 		(effects
 			(font
@@ -1541,7 +1541,7 @@
 			(width 0)
 			(type default))
 		(uuid "a50fb91c-a045-48c5-9ffa-f1a91830af7b"))
-	(label "GP1"
+	(label "GP6"
 		(at 158.75 53.34 180)
 		(effects
 			(font
@@ -1617,7 +1617,7 @@
 			(width 0)
 			(type default))
 		(uuid "6c836911-6591-457b-9aa1-c4a465c06a36"))
-	(label "GP2"
+	(label "GP5"
 		(at 158.75 60.96 180)
 		(effects
 			(font
@@ -1693,7 +1693,7 @@
 			(width 0)
 			(type default))
 		(uuid "cea35f8e-903d-4560-9bcb-abbfa8791fb6"))
-	(label "GP3"
+	(label "GP4"
 		(at 158.75 68.58 180)
 		(effects
 			(font
@@ -1769,7 +1769,7 @@
 			(width 0)
 			(type default))
 		(uuid "be2a6909-fa44-4e25-b35f-d2b16d7b8599"))
-	(label "GP4"
+	(label "GP3"
 		(at 158.75 76.2 180)
 		(effects
 			(font
@@ -1845,7 +1845,7 @@
 			(width 0)
 			(type default))
 		(uuid "5954786b-1ded-4933-8443-d1dfc4f01adb"))
-	(label "GP5"
+	(label "GP2"
 		(at 158.75 83.82 180)
 		(effects
 			(font
@@ -1921,7 +1921,7 @@
 			(width 0)
 			(type default))
 		(uuid "291bad83-caf1-4267-ae0c-104df61d1935"))
-	(label "GP6"
+	(label "GP1"
 		(at 158.75 91.44 180)
 		(effects
 			(font
@@ -1997,7 +1997,7 @@
 			(width 0)
 			(type default))
 		(uuid "9413ed08-0418-43d0-9ded-df47cedb174c"))
-	(label "GP7"
+	(label "GP0"
 		(at 158.75 99.06 180)
 		(effects
 			(font
@@ -2225,7 +2225,7 @@
 			(width 0)
 			(type default))
 		(uuid "8c10c984-3acd-4ddd-85eb-9acebfc0984a"))
-	(label "GP26"
+	(label "GP27"
 		(at 158.75 132.08 180)
 		(effects
 			(font
@@ -2301,7 +2301,7 @@
 			(width 0)
 			(type default))
 		(uuid "e9b1f544-29ec-44b4-a9ec-4ef9d8b56525"))
-	(label "GP27"
+	(label "GP26"
 		(at 158.75 139.7 180)
 		(effects
 			(font

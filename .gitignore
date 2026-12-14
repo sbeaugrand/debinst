@@ -27,6 +27,7 @@ build-*
 __pycache__
 *.egg-info
 *.7z
+**/kicad/*.svg
 README-*.svg
 README-0.md
 .vagrant

@@ -45,22 +45,24 @@ les fonctions et variables de `CH9120.c` qu'il utilise.
 ## Câblage
 Numéros de GPIO modifiables avec `SEG_PIN` et `DIG_PIN0` … `DIG_PIN3`
 dans `clock.c` (GP10 et GP11 ne sont pas sortis sur la carte, d'où GP26
-et GP27 pour les deux derniers chiffres).
+et GP27 pour les deux derniers chiffres). Les segments sont câblés dans
+l'ordre inverse (a sur GP7, dp sur GP0) et Dig3/Dig4 sur GP27/GP26 pour
+simplifier le routage : la police de `clock.c` en tient compte.
 
 | Fonction       | Broche afficheur | GPIO                          |
 |----------------|------------------|-------------------------------|
-| segment a      | 11               | GP0, via résistance           |
-| segment b      | 7                | GP1, via résistance           |
-| segment c      | 4                | GP2, via résistance           |
-| segment d      | 2                | GP3, via résistance           |
-| segment e      | 1                | GP4, via résistance           |
-| segment f      | 10               | GP5, via résistance           |
-| segment g      | 5                | GP6, via résistance           |
-| dp (deux points) | 3              | GP7, via résistance           |
+| segment a      | 11               | GP7, via résistance           |
+| segment b      | 7                | GP6, via résistance           |
+| segment c      | 4                | GP5, via résistance           |
+| segment d      | 2                | GP4, via résistance           |
+| segment e      | 1                | GP3, via résistance           |
+| segment f      | 10               | GP2, via résistance           |
+| segment g      | 5                | GP1, via résistance           |
+| dp (deux points) | 3              | GP0, via résistance           |
 | cathode Dig1 (dizaines h) | 12    | GP8, via NPN                  |
 | cathode Dig2 (unités h)   | 9     | GP9, via NPN                  |
-| cathode Dig3 (dizaines min) | 8   | GP26, via NPN                 |
-| cathode Dig4 (unités min) | 6     | GP27, via NPN                 |
+| cathode Dig3 (dizaines min) | 8   | GP27, via NPN                 |
+| cathode Dig4 (unités min) | 6     | GP26, via NPN                 |
 
 - **Segments :** déjà reliés en parallèle sur les 4 chiffres à
   l'intérieur de l'afficheur. Résistance de 220 Ω ou 330 Ω par segment,
@@ -81,25 +83,31 @@ et GP27 pour les deux derniers chiffres).
 
 ## PCB
 Projet KiCad 9 dans `kicad/` (`clock.kicad_sch`, `clock.kicad_pcb`), simple
-face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 58,42 × 76,2 mm,
+face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 58,42 × 78,74 mm,
 4 trous M3. Pastilles sur la grille de 2,54 mm, pistes sur la grille de
 1,27 mm avec des angles à 45°. Typon et sérigraphie : `cd kicad && make`
 (kibot).
 
-- **Module :** RP2350-ETH couché, USB-C à gauche, RJ45 sur le bord droit,
-  à monter sur barrettes femelles : des pistes passent sous le module.
+- **Module :** RP2350-ETH couché, composants vers le haut, RJ45 sur le
+  bord gauche (il dépasse de 0,34 mm), USB-C à droite, GP0 à GP9 en
+  haut côté résistances. À monter sur barrettes femelles : des pistes
+  passent sous le module.
   Empreinte et symbole propres au projet (`clock.pretty`,
-  `clock.kicad_sym`). Les autres empreintes viennent de `common`.
+  `clock.kicad_sym`), empreinte vue de dessus (composants du module
+  vers le haut, USB-C à gauche) : VBUS à GP22 en haut, GP0 à GP9 en bas,
+  d'où la rotation de 180° sur le PCB. Attention, le
+  pinout du wiki Waveshare montre le module vu de dessous. Les autres
+  empreintes viennent de `common`.
 - **Afficheur** en haut. R1 à R8 (220 Ω ou 330 Ω) entre l'afficheur et
   le module, Q1 et Q2 à gauche, Q3 et Q4 à droite avec R9 à R12 (2,2 kΩ).
 - **Sans strap :** les croisements passent entre les pastilles des
-  résistances (GP5 sous R2 à R5, et sous R8, R10 et R12).
+  résistances (GP2 sous R2 à R5, et sous R8, R10 et R12).
 - **R1 à R6** au pas de 2,54 mm : prendre des résistances de
   1/4 W de petit diamètre (≤ 2,3 mm) ou de 1/6 W.
 - **J1 :** émetteur 433 MHz de rc-switch, `-` = GND, `D` = GP22.
   L'émetteur est alimenté en 12 V externe, masse commune avec la carte.
-- **GND :** les broches GND 17 et 22 du module (côté GP) ne sont pas
-  câblées, elles sont reliées aux broches 3 et 8 dans le module.
+- **GND :** les broches GND 3 et 8 du module (côté VBUS) ne sont pas
+  câblées, elles sont reliées aux broches 17 et 22 dans le module.
 
 ## À savoir
 - **EEPROM du CH9120 :** sa bibliothèque enregistre la configuration en
