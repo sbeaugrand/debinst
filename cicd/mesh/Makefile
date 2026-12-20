@@ -3,8 +3,8 @@
 ## \author Sebastien Beaugrand
 ## \note Arduino Uno + Dragino LoRa Shield :
 ##       sudo apt install arduino-core-avr  # A_VER = -DARDUINO=10807
-##       make PROJECT=mesh hex
-##       make PROJECT=mesh flash
+##       make hex
+##       make flash
 ##       xterm -e "screen /dev/ttyACM0 115200" &
 ##       ctr-a \
 ## \note Seeed XIAO RP2350 + RFM95W (pico-sdk, voir CMakeLists.txt) :

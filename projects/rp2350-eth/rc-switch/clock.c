@@ -40,13 +40,23 @@
 
 // Variables and functions of CH9120.c not declared in CH9120.h
 extern UCHAR CH9120_Mode;
+extern UCHAR CH9120_LOCAL_IP[4];
+extern UCHAR CH9120_GATEWAY[4];
+extern UCHAR CH9120_SUBNET_MASK[4];
 extern UCHAR CH9120_TARGET_IP[4];
+extern UWORD CH9120_PORT1;
 extern UWORD CH9120_TARGET_PORT;
+extern UDOUBLE CH9120_BAUD_RATE;
 void CH9120_Start(void);
 void CH9120_End(void);
 void CH9120_SetMode(UCHAR mode);
+void CH9120_SetLocalIP(UCHAR ip[]);
+void CH9120_SetSubnetMask(UCHAR mask[]);
+void CH9120_SetGateway(UCHAR ip[]);
 void CH9120_SetTargetIP(UCHAR ip[]);
+void CH9120_SetLocalPort(UWORD port);
 void CH9120_SetTargetPort(UWORD port);
+void CH9120_SetBaudRate(UDOUBLE baud);
 
 static const uint8_t gFont[10] = {
     0xfc, 0x60, 0xda, 0xf2, 0x66, 0xb6, 0xbe, 0xe0, 0xfe, 0xf6
@@ -164,6 +174,9 @@ clock_init(void)
 
 /******************************************************************************!
  * \fn configure
+ * \brief Same full sequence as CH9120_init, then a hardware reset so that
+ *        the CH9120 restarts from the configuration saved in EEPROM
+ *        (setting only mode and target left it without TCP server)
  ******************************************************************************/
 static void
 configure(UCHAR mode)
@@ -171,9 +184,18 @@ configure(UCHAR mode)
     uart_set_baudrate(UART_ID1, Inti_BAUD_RATE);
     CH9120_Start();
     CH9120_SetMode(mode);
+    CH9120_SetLocalIP(CH9120_LOCAL_IP);
+    CH9120_SetSubnetMask(CH9120_SUBNET_MASK);
+    CH9120_SetGateway(CH9120_GATEWAY);
     CH9120_SetTargetIP(CH9120_TARGET_IP);
+    CH9120_SetLocalPort(CH9120_PORT1);
     CH9120_SetTargetPort(CH9120_TARGET_PORT);
+    CH9120_SetBaudRate(CH9120_BAUD_RATE);
     CH9120_End();
+    gpio_put(RES_PIN, 0);
+    sleep_ms(10);
+    gpio_put(RES_PIN, 1);
+    sleep_ms(500);
     uart_set_baudrate(UART_ID1, Transport_BAUD_RATE);
     while (uart_is_readable(UART_ID1)) {
         uart_getc(UART_ID1);

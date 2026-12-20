@@ -37,8 +37,8 @@ pas aux préréglages européens ci-dessous.
 Arduino Uno + Dragino LoRa Shield :
 ```sh
 sudo apt install arduino-core-avr avrdude
-make PROJECT=mesh hex
-make PROJECT=mesh flash
+make hex
+make flash
 ```
 
 Seeed XIAO RP2350 + RFM95W ([pico-sdk](../../projects/rp2350-eth/rp2350-eth.md)) :

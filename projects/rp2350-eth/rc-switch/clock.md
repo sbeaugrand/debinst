@@ -83,7 +83,7 @@ simplifier le routage : la police de `clock.c` en tient compte.
 
 ## PCB
 Projet KiCad 9 dans `kicad/` (`clock.kicad_sch`, `clock.kicad_pcb`), simple
-face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 58,42 × 78,74 mm,
+face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 55,88 × 78,74 mm,
 4 trous M3. Pastilles sur la grille de 2,54 mm, pistes sur la grille de
 1,27 mm avec des angles à 45°. Typon et sérigraphie : `cd kicad && make`
 (kibot).
@@ -104,8 +104,9 @@ face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 58,42 × 78,74 mm,
   résistances (GP2 sous R2 à R5, et sous R8, R10 et R12).
 - **R1 à R6** au pas de 2,54 mm : prendre des résistances de
   1/4 W de petit diamètre (≤ 2,3 mm) ou de 1/6 W.
-- **J1 :** émetteur 433 MHz de rc-switch, `-` = GND, `D` = GP22.
-  L'émetteur est alimenté en 12 V externe, masse commune avec la carte.
+- **J1 :** émetteur 433 MHz de rc-switch, de gauche à droite `-` = GND
+  (broche 1), `+` = VBUS (broche 2, 5 V de l'USB, relié à la broche 1
+  de U1), `D` = GP22 (broche 3). L'émetteur fonctionne en 5 V.
 - **GND :** les broches GND 3 et 8 du module (côté VBUS) ne sont pas
   câblées, elles sont reliées aux broches 17 et 22 dans le module.
 
