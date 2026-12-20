@@ -64,6 +64,10 @@ Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il 
 - **NTP** : `time-a.nist.gov`, `clock.via.net` et `hshh.org` (t1 à t3) autorisés le 2026-12-13, 8 requêtes chacun. Ils viennent probablement d'un client NTP du réseau (horloge rc-switch ou ntpd-test.py).
 - **Swile** (titres-restaurant : `swile.co`, son support Zendesk `lunchr` et le chat `ada.support`), **Family Link** (`kidsmanagement-pa`), **Samsung Knox Matrix** et **VTech** (`vtechda.com`, appareils pour enfants) : autorisés le 2026-12-13.
 - **`fo.iemiq.com`** et **`connect.museagent.com`** : bloqués le 2026-12-13, deuxième relevé (règle notée le 2026-12-06). Même chose pour `www.infinitevisibility7.com`, d'allure douteuse.
+- **DNS chiffré** : `one.one.one.one` et `dns.google` (noms à saisir dans le « DNS privé » d'Android, en DoT ou DoH) sont bloqués le 2026-12-20, comme `cloudflare-dns.com`. `one.one.one.one` a été interrogé 2 fois : un appareil a peut-être essayé de configurer un DNS privé.
+- **Streaming illégal probable** : `sharecloudy.com`, `dotrab.com`, `fradov.com`, `fratov.com` et `liborv.com` (36 requêtes) bloqués le 2026-12-20. Ce sont des domaines tournants d'un même lecteur (le numéro 265724 revient dans `dot265724.dotrab.com` et `fra265724.fradov.com`). `image.tmdb.org` (affiches de films, 14 requêtes), qui les accompagne, reste autorisé, car il est aussi utilisé par des applis légales.
+- **Télémétrie** : CloudWatch RUM (`client.rum.*.amazonaws.com`), `app-performance.music.amazon.dev` (Amazon Music), `wsmetrics.batch.com` (les notifications push `ws.batch.com` restent autorisées), `emitter.kilometrix.de` et `feedbackws.icloud.com` (comme `metrics.icloud.com`) sont bloqués le 2026-12-20. La régie de Webedia `getjad.io` l'est aussi, alors qu'AlloCiné reste autorisé.
+- **Autorisés le 2026-12-20** : Amazon Music, AlloCiné, JW Player (`jwpltx.com` reste bloqué), Stripe, Intersport, Pandora, Imgur, `lecratere.net`, iAdvize (chat client), Queue-it (file d'attente des boutiques), `pin.it` (Pinterest), `tiktokcdn-eu.com` (CapCut), `icanhazip.com` (comme `checkip.amazonaws.com`) et quelques noms Apple en `.v.aaplimg.com`.
 
 ## Historique
 
@@ -76,15 +80,17 @@ Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il 
 | 2026-11-22 | 430 (184 noms) | 26 (17 noms, 94 % classées, simulé) | Tealium et GTM côté serveur, Utiq, Smartlook, sondes Microsoft, anti-adblock à noms aléatoires, Branch/Mailjet, faux jsdelivr bloqués. École (Kahoot, Jamf, Okta), Orange, Free et boutiques autorisés. |
 | 2026-12-06 | 580 (189 noms) sur deux semaines | 31 (15 noms, 95 % classées, simulé) | Tirokdo, `content-loader.com`, régies des sites de jeux, synchronisation d'identifiants, Segment, Iterable, Screeb, Survicate, Matomo Cloud, Yandex UaaS et les trois services Google inconnus bloqués. Deezer, Dailymotion, IDFM, sites de jeux, applis Shopify autorisés. |
 | 2026-12-13 | 778 (198 noms), dont environ 250 pour les sondes `edgezone-*.bunnyinfra.net` | 54 (2 noms, 93 % classées, simulé) | StatCounter, Cxense, Viralize, télémétrie Brightcove et Bunny, Flipp, ShopFully, Bugsnag (Amazon Appstore), iemiq et museagent bloqués. Swile, NTP, Family Link, VTech, Brightcove, Bunny Stream, Fandom et sites One Piece autorisés. |
+| 2026-12-20 | 133 (44 noms) | 0 (100 % classées, simulé) | Semaine calme. DNS chiffré (`one.one.one.one`, `dns.google`), lecteur de streaming illégal à domaines tournants, `getjad.io`, CloudWatch RUM, Kilometrix et télémétrie d'Amazon Music, Batch et iCloud bloqués. Amazon Music, AlloCiné, JW Player, Stripe, Intersport et Imgur autorisés. |
 
 ## À décider ou à identifier
 
-Restants du relevé du 2026-12-13 (simulation avec les suggestions appliquées) :
+Restants du relevé du 2026-12-20 (simulation avec les suggestions appliquées) :
 
-- `www.google.cn` (34) : déjà redirigé vers le safe search par la règle `www.google.*` de cloaking-rules.txt. Ce nom sert surtout de test de connectivité (`generate_204`) aux applis chinoises et aux clients proxy ou VPN (Clash, v2rayNG…). Chercher l'appareil qui l'interroge.
-- `x.thecatmachine.com` (20) : rôle inconnu. À bloquer s'il revient.
+Aucun : tout est classé (simulation avec les suggestions appliquées).
 
-Toujours ouverts depuis le 2026-12-06 (absents de ce relevé) : `polarbyte.com` et `a.flower-byte.com` (adtech probable), `prod-ugap.ready2tap.eu` (titres de transport ?), `s-install.avcdn.net` (installeur Avast ou AVG, chercher l'appareil), `consentag.eu`, `hostels.assd.com`, `api.sve.cc`, `cdn.506.io`, `drrv.co`.
+Toujours ouverts depuis le 2026-12-13 (absents de ce relevé) : `www.google.cn` (déjà redirigé vers le safe search, sert de test de connectivité aux applis chinoises et aux clients proxy ou VPN : chercher l'appareil) et `x.thecatmachine.com` (rôle inconnu).
+
+Toujours ouverts depuis le 2026-12-06 (absents de ces relevés) : `polarbyte.com` et `a.flower-byte.com` (adtech probable), `prod-ugap.ready2tap.eu` (titres de transport ?), `s-install.avcdn.net` (installeur Avast ou AVG, chercher l'appareil), `consentag.eu`, `hostels.assd.com`, `api.sve.cc`, `cdn.506.io`, `drrv.co`.
 
 ## Pistes hors de ce répertoire
 
@@ -93,7 +99,7 @@ Toujours ouverts depuis le 2026-12-06 (absents de ce relevé) : `polarbyte.com` 
 
 ## Procédure pour la prochaine fois
 
-1. Copier dans blocked-names.txt les sections de deny-suggest.txt qui ne s'y trouvent pas encore. Toutes les sections jusqu'à « Ajouts du 2026-12-13 » incluse y sont déjà (vérifié le 2026-12-14). Pour le vérifier : `grep -v '^#' deny-suggest.txt | grep -vxF -f /etc/dnscrypt-proxy/blocked-names.txt`.
+1. Copier dans blocked-names.txt les sections de deny-suggest.txt qui ne s'y trouvent pas encore. Toutes les sections jusqu'à « Ajouts du 2026-12-13 » incluse y sont déjà (vérifié le 2026-12-20). Reste à copier « Ajouts du 2026-12-20 ». Pour le vérifier : `grep -v '^#' deny-suggest.txt | grep -vxF -f /etc/dnscrypt-proxy/blocked-names.txt`.
 2. Copier allow-suggest.in à la fin d'allow.in (depuis le 2026-12-06, Claude modifie directement allow.in et il n'y a plus d'allow-suggest.in).
 3. Redémarrer dnscrypt-proxy, attendre une semaine, puis lancer `make S=1w > check-1w.out`.
 4. Demander à Claude d'affiner à partir de ce fichier, de `check-1w.out`.

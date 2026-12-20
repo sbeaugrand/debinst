@@ -809,3 +809,29 @@ chibi-akihabara.com
 kyodai-et-aniki.com
 abystyle.com
 lesacdechips.com
+cdsassets-apple-com.v.aaplimg.com # support Apple
+mzstatic.v.aaplimg.com # App Store
+smoot-api- # suggestions Safari/Spotlight (comme bag-smoot)
+iadvize.com # chat client des boutiques
+amplience.net # images des boutiques
+pandora.net
+intersport.fr
+queue-it.net # file d'attente des boutiques
+pin.it.$ # liens courts Pinterest
+ws.batch.com # notifications push (wsmetrics bloque)
+acsta.net # AlloCine (getjad.io bloque)
+webediamovies.pro
+allocine.fr
+.media.strapiapp.com.$ # CMS des sites
+stripe.com # paiement
+stripe.network
+tiktokcdn-eu.com # CapCut
+mobilemlaccelerationcompatibility.googleapis.com # Android, acceleration ML
+jwplatform.com # lecteur video JW Player (jwpltx bloque)
+jwpcdn.com
+skill.music.a2z.com # Amazon Music (app-performance bloque)
+music.amazon.fr
+imgur.com
+tmdb.org # affiches de films
+icanhazip.com # detection d'IP publique (comme checkip.amazonaws.com)
+lecratere.net

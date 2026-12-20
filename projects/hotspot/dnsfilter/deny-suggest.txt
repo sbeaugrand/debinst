@@ -933,3 +933,23 @@ data.shopfully.com
 fo.iemiq.com
 connect.museagent.com
 www.infinitevisibility7.com
+# ---------------------------------------------------------------------------- #
+# Ajouts du 2026-12-20
+# ---------------------------------------------------------------------------- #
+# == Contournement du filtre (DoT/DoH : nom a saisir dans le DNS prive Android) ==
+one.one.one.one
+dns.google
+# == Streaming illegal probable (lecteur a domaines tournants, meme numero 265724) ==
+sharecloudy.com
+dotrab.com
+fradov.com
+fratov.com
+liborv.com
+# == Regie de Webedia (AlloCine) ==
+getjad.io
+# == Telemetrie d'applis et de services ==
+client.rum.*.amazonaws.com
+app-performance.music.amazon.dev
+wsmetrics.batch.com
+feedbackws.icloud.com
+emitter.kilometrix.de
