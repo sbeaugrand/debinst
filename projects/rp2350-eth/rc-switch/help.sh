@@ -6,9 +6,12 @@ else
 fi
 make help
 
-echo "# Test" | grep --color ".*"
-echo "nc 192.168.1.200 1000  # with local IP 192.168.1.10"
+echo "# AES key (before cmake)" | grep --color ".*"
+echo "python3 -c 'import secrets; print(secrets.token_hex(16))' > aes.key"
+echo
+echo "# Send a code" | grep --color ".*"
+echo "./client.py <code>  # with local IP 192.168.1.10"
 echo
 echo "# NTP clock" | grep --color ".*"
-echo "cmake .. -DNTP_CLOCK=ON  # + PICO_SDK_PATH and PICO_BOARD"
+echo "cmake .. -DPICO_SDK_PATH=~/data/tmp/install-build/pico-sdk -DPICO_BOARD=waveshare_rp2350_eth -DNTP_CLOCK=ON"
 echo

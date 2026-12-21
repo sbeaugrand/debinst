@@ -103,6 +103,7 @@ dorsync:
 	 -f'-s_debinst/homepage/tgz'\
 	 -f'-s_debinst/homepage/images'\
 	 -f'-s_debinst/latex/arbreGenealogique/*.pdf'\
+	 -f'-s_aes.key'\
 	 $(PWD)/ /tmp/$(URL)/
 
 .PHONY: umount
