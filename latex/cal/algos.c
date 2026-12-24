@@ -184,7 +184,7 @@ sunRadius(double e, double nu)
 
 /******************************************************************************!
  * \fn sunApparentLongitude
- * \note 1: (24) p153
+ * \note 1: (24) p152
  *       2: (25) p164
  ******************************************************************************/
 double
@@ -204,7 +204,7 @@ eclipticObliquity(double t)
     return
         deg(23, 26, 21.448) +
         (-deg(0, 0, 46.8150) +
-         (-deg(0, 0, 0.00059) + deg(0, 0.001813, 0) * t) * t) * t;
+         (-deg(0, 0, 0.00059) + deg(0, 0, 0.001813) * t) * t) * t;
 }
 
 /******************************************************************************!
@@ -572,7 +572,7 @@ azimuth(double ra, double dec, double theta0, double lat, double lon)
 /******************************************************************************!
  * \fn equationOfTime
  * \note 1: (27.1) p171
- *       2: (28.1) p171
+ *       2: (28.1) p183
  ******************************************************************************/
 double
 equationOfTime(double L, double ra, double nutationInLongitude, double eps)
@@ -740,6 +740,8 @@ moonArgumentOfLatitude(double k, double t)
 
 /******************************************************************************!
  * \fn moonApogee
+ * \note 1: (48.A) p329
+ *       2: (50.A) p359
  ******************************************************************************/
 double
 moonApogee(double t, double D, double M, double F)
@@ -784,6 +786,8 @@ moonApogee(double t, double D, double M, double F)
 
 /******************************************************************************!
  * \fn moonPerigee
+ * \note 1: (48.A) p328
+ *       2: (50.A) p358
  ******************************************************************************/
 double
 moonPerigee(double t, double D, double M, double F)
@@ -1019,10 +1023,10 @@ moonNorthernMaximumDeclinationD(double k, double t)
 {
 #   ifdef JM1991
     return reduceAngle(152.2029 +
-                       333.0705546 * k + (-0.0004025 + 0.00000011 * t) * t);
+                       333.0705546 * k + (-0.0004025 + 0.00000011 * t) * t * t);
 #   else
     return reduceAngle(152.2029 +
-                       333.0705546 * k + (-0.0004214 + 0.00000011 * t) * t);
+                       333.0705546 * k + (-0.0004214 + 0.00000011 * t) * t * t);
 #   endif
 }
 
@@ -1154,10 +1158,10 @@ moonSouthernMaximumDeclinationD(double k, double t)
 {
 #   ifdef JM1991
     return reduceAngle(345.6676 +
-                       333.0705546 * k + (-0.0004025 + 0.00000011 * t) * t);
+                       333.0705546 * k + (-0.0004025 + 0.00000011 * t) * t * t);
 #   else
     return reduceAngle(345.6676 +
-                       333.0705546 * k + (-0.0004214 + 0.00000011 * t) * t);
+                       333.0705546 * k + (-0.0004214 + 0.00000011 * t) * t * t);
 #   endif
 }
 
@@ -1363,15 +1367,22 @@ moonMaximumDeclinationT(double k)
 double
 moonMeanLongitude(double t)
 {
+#   ifdef JM1991
+    return reduceAngle(218.3164591 +
+                       (481267.88134236 +
+                        (-0.0013268 +
+                         (1.0 / 538841 - t / 65194000) * t) * t) * t);
+#   endif
+#   ifdef JM1998
+    return reduceAngle(218.3164477 +
+                       (481267.88123421 +
+                        (-0.0015786 +
+                         (1.0 / 538841 - t / 65194000) * t) * t) * t);
+#   endif
 #   ifdef JM2014
     return reduceAngle(218.31644735 +
                        (481267.88122838 +
                         (-0.00159944 + t / 538841) * t) * t);
-#   else
-    return reduceAngle(218.3164477 +
-                       (481267.88123421 +
-                        (-0.0015786 +
-                         (1.0 / 538841 - t / 66194000) * t) * t) * t);
 #   endif
 }
 
@@ -1405,8 +1416,9 @@ moonMeanElongation1(double t)
 
 /******************************************************************************!
  * \fn moonApparentLongitude
- * \note 1: (45.2) p308
- *       2: (47.2) p338
+ * \brief Nutation in longitude is not included (2: p343)
+ * \note 1: (45.A) p309 p312
+ *       2: (47.A) p339 p342
  *       3: (28) p109
  ******************************************************************************/
 double
@@ -1456,7 +1468,7 @@ moonApparentLongitude(double t,
         2390 * sin(2 * D - M - 2 * Mp) * E +
         -2348 * sin(D + Mp) +
         2236 * sin(2 * D - 2 * M) * E * E +
-        -2120 * sin(M + 2 * Mp) +
+        -2120 * sin(M + 2 * Mp) * E +
         -2069 * sin(2 * M) * E * E +
         2048 * sin(2 * D - 2 * M - Mp) * E * E +
         -1773 * sin(2 * D + Mp - 2 * F) +
@@ -1480,11 +1492,11 @@ moonApparentLongitude(double t,
         -340 * sin(3 * D - 2 * Mp) +
         330 * sin(4 * D - 3 * Mp) +
         327 * sin(2 * D - M + 2 * Mp) * E +
-        -323 * sin(2 * M - Mp) * E * E +
+        -323 * sin(2 * M + Mp) * E * E +
         299 * sin(D + M - Mp) * E +
         294 * sin(2 * D + 3 * Mp);
     l += 3958 * sin(A1) +
-        1962 * sin(L - F) +
+        1962 * sin(RAD(L) - F) +
         318 * sin(A2);
 
     return L + l / 1000000;
