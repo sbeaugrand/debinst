@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="fr.sbeaugrand.declinaison">
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <uses-feature android:name="android.hardware.camera.front"/>
+  <uses-feature android:name="android.hardware.location.gps"
+      android:required="false"/>
+  <application
+      android:label="@string/app"
+      android:icon="@drawable/icone"
+      android:allowBackup="false"
+      android:extractNativeLibs="true"
+      android:theme="@android:style/Theme.Material.NoActionBar">
+    <activity
+        android:name=".MainActivity"
+        android:exported="true"
+        android:screenOrientation="portrait"
+        android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

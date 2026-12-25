@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déclinaison</title>
+<style>
+:root { --fond: #14181f; --bloc: #1f2530; --txt: #e8eaee; --gris: #9aa4b2;
+  --or: #ffc53d; --ok: #6fd08c; --ko: #ff8a7a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--txt);
+  font: 16px/1.4 system-ui, sans-serif; padding-bottom: 24px; }
+nav { display: flex; position: sticky; top: 0; background: var(--fond);
+  z-index: 2; border-bottom: 1px solid #333c4a; }
+nav button { flex: 1; background: none; border: 0; border-radius: 0;
+  color: var(--gris); padding: 14px 2px; border-bottom: 3px solid transparent; }
+nav button.actif { color: var(--txt); border-color: var(--or); }
+section { padding: 12px; display: none; }
+section.actif { display: block; }
+button { font: inherit; border: 0; border-radius: 8px; padding: 12px 14px;
+  background: #35404f; color: var(--txt); }
+button.fort { background: var(--or); color: #221a00; font-weight: 600;
+  width: 100%; font-size: 18px; padding: 16px; margin: 10px 0; }
+button:disabled { opacity: .5; }
+input { font: inherit; background: var(--bloc); color: var(--txt);
+  border: 1px solid #465163; border-radius: 8px; padding: 10px; width: 100%; }
+label { color: var(--gris); font-size: 14px; }
+.rang { display: flex; gap: 10px; align-items: end; margin: 10px 0; }
+.rang > * { flex: 1; }
+.bloc { background: var(--bloc); border-radius: 10px; padding: 12px;
+  margin: 10px 0; }
+.gris { color: var(--gris); font-size: 14px; }
+.ok { color: var(--ok); } .ko { color: var(--ko); }
+canvas { display: block; margin: 0 auto; max-width: 100%; max-height: 46vh;
+  background: #000; border-radius: 8px; }
+.grand { font-size: 40px; font-weight: 700; color: var(--or); }
+table { width: 100%; border-collapse: collapse; font-size: 14px;
+  font-variant-numeric: tabular-nums; }
+td, th { padding: 6px 3px; text-align: right; border-top: 1px solid #333c4a; }
+th { color: var(--gris); font-weight: 400; border: 0; }
+td button { padding: 6px 10px; }
+p { margin: 8px 0; }
+#erreur { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 3;
+  background: #6d2219; padding: 12px; border-radius: 8px; display: none; }
+#compte { position: fixed; inset: 0; z-index: 4; display: none;
+  align-items: center; justify-content: center; font-size: 40vw;
+  background: #0008; }
+</style>
+</head>
+<body>
+<nav>
+  <button data-m="calib">1. Damier</button>
+  <button data-m="lieu">2. Lieu</button>
+  <button data-m="soleil">3. Soleil</button>
+  <button data-m="res">4. Résultat</button>
+</nav>
+
+<section id="calib">
+  <p class="gris">Caméra frontale, damier bien plat à 50 cm ou plus. Une photo
+    suffit si le damier est <b>incliné de 30 à 45°</b> et remplit l'image ;
+    5 à 10 photos variées (penchées, dans les coins) sont bien meilleures.</p>
+  <canvas id="vueCalib" width="300" height="400"></canvas>
+  <p id="msgCalib" class="gris"></p>
+  <button class="fort" onclick="declenche(0)">Photographier le damier</button>
+  <div id="resCalib" class="bloc"></div>
+  <div class="rang">
+    <div><label for="nx">Coins internes</label>
+      <input id="nx" type="number" inputmode="numeric"></div>
+    <div><label for="ny">par</label>
+      <input id="ny" type="number" inputmode="numeric"></div>
+    <button onclick="Android.effaceCalib()">Recommencer</button>
+  </div>
+</section>
+
+<section id="lieu">
+  <button class="fort" id="btGps" onclick="Android.gps()">Position GPS</button>
+  <div class="rang">
+    <div><label for="lat">Latitude (nord +)</label>
+      <input id="lat" inputmode="text"></div>
+    <div><label for="lon">Longitude (est +)</label>
+      <input id="lon" inputmode="text"></div>
+  </div>
+  <button onclick="valideLieu()">Valider la saisie</button>
+  <div id="infoLieu" class="bloc"></div>
+</section>
+
+<section id="soleil">
+  <p class="gris">Téléphone posé sur le niveau à bulle, <b>dos à plat contre le
+    mur</b>, écran vers l'extérieur. Refaire une photo avec le téléphone
+    <b>retourné de 180°</b> : les défauts d'alignement s'annulent.</p>
+  <canvas id="vueSoleil" width="300" height="400"></canvas>
+  <p id="msgSoleil" class="gris"></p>
+  <button class="fort" onclick="declenche(3)">Photographier (3 s)</button>
+  <button onclick="reprend()">Revenir à l'aperçu</button>
+  <div id="infoSoleil" class="bloc"></div>
+</section>
+
+<section id="res">
+  <div id="resultat" class="bloc"></div>
+  <div class="bloc"><table id="table"></table></div>
+  <button onclick="if (confirm('Supprimer toutes les photos du soleil ?')) Android.supprimeTout()">Tout
+    supprimer</button>
+</section>
+
+<div id="erreur" role="alert"></div>
+<div id="compte"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let mode = '';
+let e = null;        // dernier etat recu de Java
+let fige = false;    // photo affichee a la place de l'apercu
+let minuteur = 0;
+let image = null;    // vignette de la derniere photo du soleil
+const nb = (x, n) => x == null ? '–' : x.toFixed(n).replace('.', ',');
+
+function onglet(m) {
+  mode = m;
+  fige = false;
+  image = null;
+  document.querySelectorAll('section').forEach(
+    s => s.classList.toggle('actif', s.id === m));
+  document.querySelectorAll('nav button').forEach(
+    b => b.classList.toggle('actif', b.dataset.m === m));
+  $('msgCalib').textContent = $('msgSoleil').textContent = '';
+  Android.mode(m);
+}
+document.querySelectorAll('nav button').forEach(
+  b => b.onclick = () => onglet(b.dataset.m));
+
+function vue() {
+  return mode === 'calib' ? $('vueCalib') : mode === 'soleil'
+    ? $('vueSoleil') : null;
+}
+
+function dessine(cv, im, rot) {
+  const t = rot % 180 !== 0;
+  cv.width = t ? im.height : im.width;
+  cv.height = t ? im.width : im.height;
+  const c = cv.getContext('2d');
+  c.translate(cv.width / 2, cv.height / 2);
+  c.rotate(rot * Math.PI / 180);
+  c.drawImage(im, -im.width / 2, -im.height / 2);
+}
+
+function declenche(s) {
+  fige = false;
+  image = null;
+  const m = mode === 'calib' ? $('msgCalib') : $('msgSoleil');
+  clearTimeout(minuteur);
+  if (s > 0) {
+    $('compte').style.display = 'flex';
+    $('compte').textContent = s;
+    minuteur = setTimeout(() => declenche(s - 1), 1000);
+    return;
+  }
+  $('compte').style.display = 'none';
+  m.textContent = 'Photo en cours…';
+  Android.photo();
+}
+
+function reprend() {
+  fige = false;
+  image = null;
+  $('msgSoleil').textContent = '';
+}
+
+function valideLieu() {
+  const v = id => parseFloat($(id).value.trim().replace(',', '.'));
+  if (isNaN(v('lat')) || isNaN(v('lon'))) {
+    erreur('Degrés décimaux attendus, par exemple 48,85');
+  } else {
+    Android.lieu(v('lat'), v('lon'));
+  }
+}
+$('nx').onchange = $('ny').onchange =
+  () => Android.motif(+$('nx').value | 0, +$('ny').value | 0);
+
+$('vueSoleil').onclick = ev => {
+  if (! image) {
+    return;
+  }
+  const r = $('vueSoleil').getBoundingClientRect();
+  Android.pointe((ev.clientX - r.left) / r.width,
+    (ev.clientY - r.top) / r.height);
+};
+
+function croix() {
+  const p = e && e.photos[e.photos.length - 1];
+  if (! image || ! p) {
+    return;
+  }
+  const cv = $('vueSoleil');
+  dessine(cv, image, 0);
+  const c = cv.getContext('2d');
+  const x = p.x * cv.width;
+  const y = p.y * cv.height;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.strokeStyle = '#ff3b6b';
+  c.lineWidth = 3;
+  c.beginPath();
+  c.arc(x, y, 22, 0, 7);
+  c.moveTo(x - 40, y); c.lineTo(x + 40, y);
+  c.moveTo(x, y - 40); c.lineTo(x, y + 40);
+  c.stroke();
+}
+
+// ------------------------------------------------------ Appels depuis Java
+function apercu(o) {
+  const im = new Image();
+  im.onload = () => {
+    const v = vue();
+    if (v && ! fige) {
+      dessine(v, im, o.rot);
+    }
+  };
+  im.src = o.src;
+}
+
+function vignette(o) {
+  const cible = mode;
+  const im = new Image();
+  fige = true;
+  im.onload = () => {
+    if (mode !== cible) {
+      return;
+    }
+    if (cible === 'soleil') {
+      image = im;
+      $('msgSoleil').textContent = o.msg;
+      croix();
+    } else if (cible === 'calib') {
+      dessine($('vueCalib'), im, 0);
+      $('msgCalib').textContent = o.msg;
+      setTimeout(() => { fige = false; }, 2000);
+    }
+  };
+  im.src = o.src;
+}
+
+function erreur(m) {
+  $('erreur').textContent = m;
+  $('erreur').style.display = 'block';
+  clearTimeout(erreur.t);
+  erreur.t = setTimeout(() => { $('erreur').style.display = 'none'; }, 5000);
+}
+
+function niveau(o) {
+  if (mode === 'lieu') {
+    $('infoLieu').innerHTML = o.alt == null ? 'Lieu inconnu'
+      : `Soleil maintenant : azimut ${nb(o.az, 1)}°, hauteur ${nb(o.alt, 1)}°
+         <p class="gris">Heure du téléphone :
+         ${new Date().toLocaleTimeString('fr')} — 1 min d'erreur fait
+         0,25° d'azimut ou plus.</p>`;
+  }
+  if (mode !== 'soleil') {
+    return;
+  }
+  const poses = { 0: 'droit', 90: 'couché, haut à droite', 180: 'retourné',
+    270: 'couché, haut à gauche' };
+  let h = `Téléphone <b>${poses[o.quart]}</b>, écart au niveau
+    ${nb(o.roulis, 1)}°, penché de ${nb(o.tangage, 1)}°
+    <span class="gris">(indicatif : la bulle fait foi)</span>`;
+  if (o.alt != null) {
+    let avis = '';
+    if (o.alt < 0) {
+      avis = '<span class="ko">sous l\'horizon</span>';
+    } else if (e && e.calib) {
+      const c = e.calib;
+      const long = o.quart % 180 === 0 ? Math.max(c.w, c.h) : Math.min(c.w, c.h);
+      const champ = Math.atan(long / 2 / c.f) * 180 / Math.PI;
+      avis = o.alt < champ - 3
+        ? '<span class="ok">dans le champ s\'il est face au mur</span>'
+        : '<span class="ko">trop haut pour la caméra, attendre</span>';
+    }
+    h += `<p>Soleil à ${nb(o.alt, 1)}° de hauteur ${avis}</p>`;
+  }
+  if (e) {
+    if (! e.calib) {
+      h += '<p class="ko">Calibration à faire (onglet 1)</p>';
+    }
+    if (e.lat == null) {
+      h += '<p class="ko">Lieu à renseigner (onglet 2)</p>';
+    }
+    if (e.res) {
+      h += `<p>Déclinaison : <b>${decl(e.res)}</b>
+        (${e.photos.length} photo${e.photos.length > 1 ? 's' : ''})</p>`;
+    }
+  }
+  $('infoSoleil').innerHTML = h;
+}
+
+function decl(r) {
+  return `${r.d < 0 ? '−' : '+'}${nb(Math.abs(r.d), 1)}°
+    ± ${nb(2 * r.sd, 1)}°`;
+}
+
+function etat(o) {
+  e = o;
+  for (const id of ['nx', 'ny', 'lat', 'lon']) {
+    if (document.activeElement !== $(id)) {
+      $(id).value = o[id] == null ? ''
+        : id[0] === 'n' ? o[id] : o[id].toFixed(5);
+    }
+  }
+  $('btGps').textContent = o.gps ? 'Recherche en cours…' : 'Position GPS';
+  $('btGps').disabled = o.gps;
+
+  const c = o.calib;
+  if (c) {
+    const s = 100 * c.s;
+    const bon = s < 1.01 && c.rms < 3;
+    $('resCalib').innerHTML =
+      `<b class="${bon ? 'ok' : 'ko'}">${bon ? 'Calibration correcte'
+        : 'Calibration imprécise : ajouter des photos inclinées'}</b>
+       <p>${c.vues} photo${c.vues > 1 ? 's' : ''}, focale ${nb(c.f, 0)} px
+       ± ${nb(s, 1)} %, écart moyen ${nb(c.rms, 2)} px</p>
+       <p class="gris">${c.w}×${c.h}, k1 = ${nb(c.k1, 3)},
+       k2 = ${nb(c.k2, 3)}</p>`;
+  } else {
+    $('resCalib').textContent = 'Pas encore calibrée';
+  }
+
+  const r = o.res;
+  if (r) {
+    const poses = new Set(o.photos.map(p => p.rot));
+    const retourne = [...poses].some(p => poses.has((p + 180) % 360));
+    const cote = Math.abs(r.d) < 0.05 ? 'plein sud'
+      : `${nb(Math.abs(r.d), 1)}° du sud vers l'${r.d > 0 ? 'ouest' : 'est'}`;
+    $('resultat').innerHTML = `Déclinaison du mur
+      <div class="grand">${decl(r)}</div>
+      <p>Le mur regarde à ${cote} (azimut ${nb(r.az, 1)}° depuis le nord)</p>
+      <p>Inclinaison : ${nb(Math.abs(r.incl), 1)}° ± ${nb(2 * r.si, 1)}°
+      ${r.incl >= 0 ? 'vers le ciel' : 'vers le sol'}</p>
+      ${retourne ? `<p class="gris">Défaut d'alignement du téléphone corrigé :
+        ${nb(Math.hypot(r.lacet, r.tangage), 1)}°</p>`
+        : `<p class="ko">Ajouter une photo avec le téléphone retourné de 180°
+        pour améliorer la précision.</p>`}`;
+  } else {
+    $('resultat').innerHTML = 'Pas encore de résultat : il faut '
+      + [[c, 'la calibration'], [o.lat != null, 'le lieu'],
+         [o.photos.length, 'une photo du soleil']]
+        .filter(x => ! x[0]).map(x => x[1]).join(', ')
+      + (c && o.lat != null && o.photos.length
+        ? 'des photos de même taille que la calibration' : '') + '.';
+  }
+  $('table').innerHTML = '<tr><th>Heure</th><th>Azimut</th><th>Haut.</th>'
+    + '<th>Écart</th><th></th></tr>' + o.photos.map((p, i) => {
+      const avis = p.incompatible ? 'taille différente de la calibration'
+        : p.douteuse ? 'pointage douteux'
+        : p.bord ? 'hors de la zone couverte par le damier'
+        : p.residu > 0.5 ? 'incohérente avec les autres' : '';
+      const d = new Date(p.t);
+      return `<tr><td>${d.toLocaleDateString('fr',
+        { day: '2-digit', month: '2-digit' })}
+        ${d.toLocaleTimeString('fr')}</td>
+        <td>${nb(p.az, 1)}°</td><td>${nb(p.alt, 1)}°</td>
+        <td>${nb(p.residu, 2)}°</td>
+        <td><button aria-label="Supprimer"
+          onclick="Android.supprime(${i})">✕</button></td></tr>`
+        + (avis ? `<tr><td colspan="5" class="ko" style="border:0">${avis}
+          </td></tr>` : '');
+    }).join('');
+  croix();
+}
+
+onglet('calib');
+</script>
+</body>
+</html>
