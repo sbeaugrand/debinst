@@ -21,6 +21,14 @@ Ne pas regarder le soleil. Si le bloc photo dépasse au dos, intercaler une cale
 plane ou une coque : le retournement ne corrige que ce qui est lié au téléphone.
 Le soleil doit être dans le champ (hauteur inférieure à 30-40° environ).
 
+Non recommandés :
+
+- **Filtre** : inutile, la pose est la plus courte possible et seul le centre de
+  la tache compte, même saturée.
+- **Objectif fisheye** : la distorsion est modélisée pour un objectif normal,
+  l'angle serait faux loin du centre. Si le soleil est trop haut, attendre
+  qu'il descende.
+
 ## Sources
 
 - `Soleil.java` : azimut et hauteur du soleil (Meeus, ~0,01°)
