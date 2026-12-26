@@ -20,6 +20,10 @@ if [ "$1" = "m4a" ]; then
         echo "error: boxdumper not found"
         exit 1
     fi
+    if ! which ffmpeg >/dev/null 2>&1; then
+        echo "error: ffmpeg not found"
+        exit 1
+    fi
 elif [ "$1" = "mp4" ]; then
     ext="mp4"
     if ! which ffprobe >/dev/null 2>&1; then
@@ -28,16 +32,12 @@ elif [ "$1" = "mp4" ]; then
     fi
 else
     ext="mp3"
-    if ! which id3ed >/dev/null 2>&1; then
-        echo "error: id3ed not found"
+    if ! which ffmpeg >/dev/null 2>&1; then
+        echo "error: ffmpeg not found"
         exit 1
     fi
     if ! which mpg123 >/dev/null 2>&1; then
         echo "error: mpg123 not found"
-        exit 1
-    fi
-    if ! which id3v2 >/dev/null 2>&1; then
-        echo "error: id3v2 not found"
         exit 1
     fi
 fi
@@ -84,6 +84,11 @@ rfexec()
 # ---------------------------------------------------------------------------- #
 fffb()
 {
+    # fffb supprime l'en-tete ID3, donc la pochette
+    if ! cover "$1"; then
+        echo "error: cover $1"
+        return
+    fi
     echo -n "$1"
     s=`hexdump -e '/1 "%02X"' -v "$1" | grep -b -o FFFB | \
         head -n 1 | cut -d ':' -f 1`
@@ -129,6 +134,31 @@ ucfirst()
 }
 
 # ---------------------------------------------------------------------------- #
+# cover
+# Extrait la pochette du morceau dans cover.jpg ou cover.png, si absente
+# ---------------------------------------------------------------------------- #
+cover()
+{
+    if [ -f cover.jpg ] || [ -f cover.png ]; then
+        return 0
+    fi
+    codec=`ffprobe -v error -select_streams v:0 \
+        -show_entries stream=codec_name -of csv=p=0 "$1" | head -n 1`
+    case "$codec" in
+        "") return 0;;
+        mjpeg) img=cover.jpg;;
+        png) img=cover.png;;
+        *) echo "error: cover codec $codec"; return 1;;
+    esac
+    if ! ffmpeg -nostdin -v error -y -i "$1" -map 0:v:0 -c copy \
+        -frames:v 1 -update 1 -f image2 $img; then
+        rm -f $img
+        return 1
+    fi
+    echo "$img"
+}
+
+# ---------------------------------------------------------------------------- #
 # tag
 # ---------------------------------------------------------------------------- #
 tag()
@@ -138,12 +168,28 @@ tag()
     if ((size == 0)); then
         return
     fi
+    if ! cover "$1"; then
+        echo "error: cover $1"
+        return
+    fi
     f=`basename "$1"`
     i=`echo ${f:0:2} | awk '{ print $0 + 0 }'`
-    id3v2 -D "$f" >/dev/null
     title=`echo "${f%.$ext}" | cut -c6-`
-    id3ed -n "$artist" -a "$album" -y "$year" -k $i -s "$title" -q "$f" \
-        >/dev/null
+    if [ $ext = "m4a" ]; then
+        opts="-f ipod"
+    else
+        opts="-id3v2_version 3 -write_id3v1 1 -f mp3"
+    fi
+    if ffmpeg -nostdin -v error -y -i "$1" -map 0:a -c copy \
+        -map_metadata -1 -map_chapters -1 \
+        -metadata artist="$artist" -metadata album="$album" \
+        -metadata date="$year" -metadata track=$i -metadata title="$title" \
+        $opts mp3.tmp; then
+        mv mp3.tmp "$1"
+    else
+        echo "error: ffmpeg $1"
+        rm -f mp3.tmp
+    fi
 }
 
 # ---------------------------------------------------------------------------- #
@@ -250,7 +296,7 @@ fi
 myRead "dirnames"  && rdexec ucfirst
 find . -type d -print | LC_ALL=C sort >$dirs
 myRead "filenames" && rdexec rfexec ucfirst
-if [ $ext = "mp3" ]; then
+if [ $ext = "mp3" ] || [ $ext = "m4a" ]; then
     myRead "tags" && rdexec rtag
 fi
 myRead "lists" && rdexec rlist
