@@ -29,7 +29,7 @@ fi
 # ---------------------------------------------------------------------------- #
 if [ "$skipconn" != 1 ]; then
     conn=`nmcli -t -f device connection show --active |\
- grep -v '^lo$' | grep -v '^br-' | grep -v docker`
+ grep -v '^lo$' | grep -v '^br-' | grep -v virbr | grep -v docker`
     if [ -n "$conn" ]; then
         echo "erreur: connexion active ($conn)"
         exit 1
