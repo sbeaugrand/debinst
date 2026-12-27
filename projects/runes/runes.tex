@@ -1,0 +1,26 @@
+% Page A4 : les trois runes puis les instructions, tirées de README.md (make pdf)
+\documentclass[a4paper,10pt]{article}
+\usepackage{fontspec,graphicx,fancyvrb}
+\setmainfont{DejaVu Sans}[Scale=0.88]
+\setmonofont{DejaVu Sans Mono}[Scale=0.88]
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=15mm]{geometry}
+\usepackage[compact]{titlesec}
+\titleformat*{\section}{\normalsize\bfseries}
+\titlespacing*{\section}{0pt}{7pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}
+ {fontsize=\footnotesize,frame=leftline,framesep=2mm,xleftmargin=2mm,
+  listparameters={\topsep=2pt\partopsep=0pt}}
+\pagestyle{empty}
+
+\newcommand{\rune}[2]{%
+ \begin{tabular}{@{}c@{}}\includegraphics{build/#1}\\[1mm]#2\end{tabular}}
+
+\begin{document}
+\begin{center}
+ \rune{raido}{Raido}\hspace{15mm}\rune{dagaz}{Dagaz}\hspace{15mm}\rune{oxalan}{Oxalan}
+\end{center}
+\input{build/readme}
+\end{document}
