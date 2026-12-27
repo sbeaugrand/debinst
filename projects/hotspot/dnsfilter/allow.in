@@ -835,3 +835,79 @@ imgur.com
 tmdb.org # affiches de films
 icanhazip.com # detection d'IP publique (comme checkip.amazonaws.com)
 lecratere.net
+# ----------------------------------------------------------------------------
+# Ajouts du 2026-12-27
+# ----------------------------------------------------------------------------
+gemini.google.com # comme chatgpt
+gemini.gstatic.com
+[ ]share.google.$ # liens de partage Google
+supl.google.com # assistance GPS
+work.fife.usercontent.google.com
+[ ]plex.tv.$ # Plex
+.plex.tv.$
+animationdigitalnetwork # ADN, streaming anime legal
+korbo.fr # carnet de suivi anime et manga
+s4.anilist.co
+adala-news.fr
+www.nautiljon.com
+www.cbr.com
+bandainamcoent.eu
+www.tamashiinations.fr
+one-piecewiki.com
+onepiecewiki.org
+www.opecards.fr
+gear5world.com # boutiques manga et figurines
+arlong-park.com
+www.laboutique-onepiece.com
+www.clubotaku.fr
+www.derivefigurine.com
+www.figurine-collector.fr
+www.madinjapan.fr
+www.univers-otaku.com
+www.gamesandcomics.it
+www.merchoid.com
+www.gamesider.com # jeux et retro
+rueduretro.fr
+www.lecerfludique.fr
+www.joueclub.fr
+www.lumiereboutique.fr # autres boutiques
+luflair.com
+seakoff.com
+www.extreme-tennis.fr
+www.tennis-point.fr
+m.shein.com # comme Temu (onelink.shein.com bloque)
+medias.spotern.com
+voggt.com # ventes en direct (cartes, figurines)
+feverup.com
+kiwisizing.com # applis de boutiques en ligne
+truefitcorp.com
+parcelwill.com
+judgeme.com
+freeshipping-essential-apps.uk
+api.bazaarvoice.com
+cdn.onestock-retail.com
+media.cdnws.com
+cdn.solidgate.com # paiement
+ketchjs.com # bandeau cookies
+ketchcdn.com
+privacyportal.onetrust.com
+a.storyblok.com # CMS et images des sites
+.twic.pics.$
+flagcdn.com
+cdn.transifex.com
+statuspage.incident.io
+api64.ipify.org # detection d'IP publique (comme icanhazip.com)
+ciscobinary.openh264.org # codec de Firefox
+gbaike-image.cdn.bcebos.com # images de baike.baidu.com
+fr.vikidia.org # encyclopedie pour enfants
+www.bbc.co.uk
+serieously.ouest-france.fr
+altselection.ouest-france.fr
+static.planetebd.com # livres et BD
+www.gallimard.fr
+modules-sites.madrigall.fr # Gallimard (matomo bloque)
+assets.edenlivres.fr
+benjaminwinter.fr
+public.message-business.com # formulaires et newsletters
+res.email.systeme-u.fr # images des e-mails Systeme U
+systeme-u-mkt-prod1-res.campaign.adobe.com

@@ -68,6 +68,11 @@ Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il 
 - **Streaming illégal probable** : `sharecloudy.com`, `dotrab.com`, `fradov.com`, `fratov.com` et `liborv.com` (36 requêtes) bloqués le 2026-12-20. Ce sont des domaines tournants d'un même lecteur (le numéro 265724 revient dans `dot265724.dotrab.com` et `fra265724.fradov.com`). `image.tmdb.org` (affiches de films, 14 requêtes), qui les accompagne, reste autorisé, car il est aussi utilisé par des applis légales.
 - **Télémétrie** : CloudWatch RUM (`client.rum.*.amazonaws.com`), `app-performance.music.amazon.dev` (Amazon Music), `wsmetrics.batch.com` (les notifications push `ws.batch.com` restent autorisées), `emitter.kilometrix.de` et `feedbackws.icloud.com` (comme `metrics.icloud.com`) sont bloqués le 2026-12-20. La régie de Webedia `getjad.io` l'est aussi, alors qu'AlloCiné reste autorisé.
 - **Autorisés le 2026-12-20** : Amazon Music, AlloCiné, JW Player (`jwpltx.com` reste bloqué), Stripe, Intersport, Pandora, Imgur, `lecratere.net`, iAdvize (chat client), Queue-it (file d'attente des boutiques), `pin.it` (Pinterest), `tiktokcdn-eu.com` (CapCut), `icanhazip.com` (comme `checkip.amazonaws.com`) et quelques noms Apple en `.v.aaplimg.com`.
+- **Sites de streaming illégal** : `*anime-sama*`, `*papadustream*`, `*vidmoly*` et leurs lecteurs sont bloqués le 2026-12-27. Les relais `vmptp.online`, `vmpx.online`, `vmeas.cloud`, `vmbox.space` et `imgvm.com` le sont aussi : rattachés à Vidmoly d'après leur nom seulement, aucune liste publique ne les mentionne. ADN (`animationdigitalnetwork`), légal, est autorisé.
+- **Régies pop-under** : elles accompagnent probablement ces sites. `preroll.hostave3.net` fait à lui seul 160 requêtes sur 772. `*onclck*` couvre toute une famille de domaines. `chaturbate.com` (14 requêtes) est bloqué ; il a pu être ouvert par une pop-under, le relevé ne permet pas de le savoir.
+- **Affiliation et liens de suivi** : Awin (`awin1.com`), Impact (`pxf.io`), `onelink.shein.com` et `t6.info.cooperative-u.fr` bloqués le 2026-12-27. Conséquence : certains liens de bons plans et des e-mails Système U ne s'ouvrent plus. `m.shein.com` est autorisé, comme Temu.
+- **Gemini** : autorisé le 2026-12-27, comme ChatGPT. Plex aussi.
+- **Vérification par listes publiques** : depuis le 2026-12-27, les noms inconnus sont comparés à EasyList, StevenBlack, ShadowWhisperer et HaGeZi (ultimate, popupads, tif, anti.piracy, nsfw), téléchargées en entier depuis `cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/<liste>-onlydomains.txt` pour HaGeZi. C'est un indice, pas une règle : elles contiennent aussi `ipify.org`, `onetrust.com` ou ADN, autorisés ici.
 
 ## Historique
 
@@ -81,16 +86,18 @@ Chevauchements restants (motif d'allow.in → nombre d'entrées bloquées qu'il 
 | 2026-12-06 | 580 (189 noms) sur deux semaines | 31 (15 noms, 95 % classées, simulé) | Tirokdo, `content-loader.com`, régies des sites de jeux, synchronisation d'identifiants, Segment, Iterable, Screeb, Survicate, Matomo Cloud, Yandex UaaS et les trois services Google inconnus bloqués. Deezer, Dailymotion, IDFM, sites de jeux, applis Shopify autorisés. |
 | 2026-12-13 | 778 (198 noms), dont environ 250 pour les sondes `edgezone-*.bunnyinfra.net` | 54 (2 noms, 93 % classées, simulé) | StatCounter, Cxense, Viralize, télémétrie Brightcove et Bunny, Flipp, ShopFully, Bugsnag (Amazon Appstore), iemiq et museagent bloqués. Swile, NTP, Family Link, VTech, Brightcove, Bunny Stream, Fandom et sites One Piece autorisés. |
 | 2026-12-20 | 133 (44 noms) | 0 (100 % classées, simulé) | Semaine calme. DNS chiffré (`one.one.one.one`, `dns.google`), lecteur de streaming illégal à domaines tournants, `getjad.io`, CloudWatch RUM, Kilometrix et télémétrie d'Amazon Music, Batch et iCloud bloqués. Amazon Music, AlloCiné, JW Player, Stripe, Intersport et Imgur autorisés. |
+| 2026-12-27 | 772 (190 noms) | 27 (12 noms, 97 % classées, simulé) | Streaming illégal (Anime-Sama, Papadustream, Vidmoly), une quarantaine de régies pop-under et de domaines jetables, ToggleVPN, Chaturbate, Omnisend, Awin et Impact bloqués. ADN, Plex, Gemini, Shein, sites et boutiques manga autorisés. |
 
 ## À décider ou à identifier
 
-Restants du relevé du 2026-12-20 (simulation avec les suggestions appliquées) :
+Restants du relevé du 2026-12-27 (simulation avec les suggestions appliquées) :
 
-Aucun : tout est classé (simulation avec les suggestions appliquées).
+- **À décider** : `x.com` (4 requêtes, réseau social qui héberge aussi du contenu adulte) ; `gw2ru.com` et `mf.b37mrtl.ru` (Gateway to Russia, édité par TV-Novosti, la maison mère de RT) ; `brave.com` (`laptop-updates` et `referrals` indiquent que le navigateur Brave est probablement installé ou vient de l'être : chercher l'appareil).
+- **À identifier** : `burp` (nom local de l'outil Burp Suite, ou sonde d'un site qui cherche à le détecter), `img-place.com`, `i.pinimgproxy.com` (imite `pinimg.com` de Pinterest ?), `main-p.agmcdn.com`, `api-production.8-lives-cat.io`. À bloquer s'ils reviennent.
 
-Toujours ouverts depuis le 2026-12-13 (absents de ce relevé) : `www.google.cn` (déjà redirigé vers le safe search, sert de test de connectivité aux applis chinoises et aux clients proxy ou VPN : chercher l'appareil) et `x.thecatmachine.com` (rôle inconnu).
+Toujours ouverts depuis les relevés précédents (absents de celui-ci) : `www.google.cn` (déjà redirigé vers le safe search, sert de test de connectivité aux applis chinoises et aux clients proxy ou VPN : chercher l'appareil), `prod-ugap.ready2tap.eu` (titres de transport ?), `s-install.avcdn.net` (installeur Avast ou AVG, chercher l'appareil), `hostels.assd.com`, `cdn.506.io`, `drrv.co`.
 
-Toujours ouverts depuis le 2026-12-06 (absents de ces relevés) : `polarbyte.com` et `a.flower-byte.com` (adtech probable), `prod-ugap.ready2tap.eu` (titres de transport ?), `s-install.avcdn.net` (installeur Avast ou AVG, chercher l'appareil), `consentag.eu`, `hostels.assd.com`, `api.sve.cc`, `cdn.506.io`, `drrv.co`.
+Fermés le 2026-12-27 : `polarbyte.com`, `flower-byte.com`, `thecatmachine.com`, `consentag.eu` et `api.sve.cc`, présents dans des listes publiques, sont bloqués, ainsi que `mczbf.com`, `qovani.com`, `tblcontent.com` et `pdscrb.com`, vus une fois auparavant, et `listdl.com`, revenu cette semaine.
 
 ## Pistes hors de ce répertoire
 
@@ -99,7 +106,7 @@ Toujours ouverts depuis le 2026-12-06 (absents de ces relevés) : `polarbyte.com
 
 ## Procédure pour la prochaine fois
 
-1. Copier dans blocked-names.txt les sections de deny-suggest.txt qui ne s'y trouvent pas encore. Toutes les sections jusqu'à « Ajouts du 2026-12-13 » incluse y sont déjà (vérifié le 2026-12-20). Reste à copier « Ajouts du 2026-12-20 ». Pour le vérifier : `grep -v '^#' deny-suggest.txt | grep -vxF -f /etc/dnscrypt-proxy/blocked-names.txt`.
+1. Copier dans blocked-names.txt les sections de deny-suggest.txt qui ne s'y trouvent pas encore. Toutes les sections jusqu'à « Ajouts du 2026-12-20 » incluse y sont déjà (vérifié le 2026-12-27). Reste à copier « Ajouts du 2026-12-27 ». Pour le vérifier : `grep -v '^#' deny-suggest.txt | grep -vxF -f /etc/dnscrypt-proxy/blocked-names.txt`.
 2. Copier allow-suggest.in à la fin d'allow.in (depuis le 2026-12-06, Claude modifie directement allow.in et il n'y a plus d'allow-suggest.in).
 3. Redémarrer dnscrypt-proxy, attendre une semaine, puis lancer `make S=1w > check-1w.out`.
 4. Demander à Claude d'affiner à partir de ce fichier, de `check-1w.out`.

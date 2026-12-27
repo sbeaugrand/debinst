@@ -953,3 +953,104 @@ app-performance.music.amazon.dev
 wsmetrics.batch.com
 feedbackws.icloud.com
 emitter.kilometrix.de
+# ---------------------------------------------------------------------------- #
+# Ajouts du 2026-12-27
+# ---------------------------------------------------------------------------- #
+# == Contournement du filtre (VPN, comme vpntoggle.app) ==
+togglevpn.app
+togglevpn.org
+# == Streaming illegal et ses lecteurs video ==
+*anime-sama*
+*papadustream*
+*vidmoly*
+staticmoly.me
+ansembed.net
+owphbf24.com
+# Relais et images de meme famille (prx-*, box-*, i17*), probablement Vidmoly
+vmptp.online
+vmpx.online
+vmeas.cloud
+vmbox.space
+imgvm.com
+# == Adulte ==
+chaturbate.com
+# == Regies pop-under et preroll des sites de streaming ==
+hostave3.net
+*onclck*
+a-zzz.com
+aqle3.com
+acscdn.com
+adspector.io
+bvfront.com
+cabnnr.com
+omg10.com
+optvz.com
+pncloudfl.com
+s8ey.com
+show-creative1.com
+show-sb.com
+storageimagedisplay.com
+nresystems.com
+bkcdn.net
+60ah.com
+# == Domaines jetables de pop-under / adware / malvertising ==
+aarems.org
+allisonargueworker.com
+araplhn.org
+arrogancedanderuntruth.com
+bancadeltempoidea.org
+bittenjuxtaposition.com
+bxpway.org
+chagnougroalry.net
+conservativeterracefilch.com
+deductgreedyheadroom.com
+directyp.org
+drimquop.com
+kaydendown.lol
+kestrelweekly.com
+loveforall1.com
+mamshirt.com
+mandok1.com
+orchestrabruisereason.com
+ralphysuccessfull.org
+sootoarathus.net
+southjerseytowing.com
+yagwanmun18.com
+yamaexchange.com
+# == Anti-adblock a noms aleatoires ==
+bonsaidrizzle.info
+badgerrose.me
+# == Regies web, affiliation, liens de suivi ==
+cpx.to
+klico.biz
+awin1.com
+pxf.io
+shoparize.com
+onelink.shein.com
+t6.info.cooperative-u.fr
+# == Mesure d'audience et marketing des boutiques ==
+webvisor.org
+mxpnl.com
+beacon.wikia-services.com
+matomo.madrigall.fr
+etp-prod.com
+wetracked.io
+capi-automation.s3.us-east-2.amazonaws.com
+soundestlink.com
+omnisnippet1.com
+omnisendlink.com
+app.thelazyweb.com
+# == Sondages remuneres et offerwalls ==
+mychips.io
+# == Role inconnu, revenu apres un premier releve ==
+listdl.com
+# == Restes des releves precedents, confirmes par des listes publiques ==
+polarbyte.com
+flower-byte.com
+thecatmachine.com
+consentag.eu
+api.sve.cc
+mczbf.com
+qovani.com
+tblcontent.com
+pdscrb.com
