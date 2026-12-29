@@ -22,6 +22,7 @@ help:
 	@echo "       vagrant upload example.svg"
 	@echo "       make detach"
 	@echo "       make halt"
+	@echo "       make cutcraft"
 
 .PHONY: up
 up:
@@ -47,3 +48,7 @@ detach:
 .PHONY: halt
 halt:
 	@vagrant halt
+
+.PHONY: cutcraft
+cutcraft:
+	docker build --network host -o build - < Dockerfile
