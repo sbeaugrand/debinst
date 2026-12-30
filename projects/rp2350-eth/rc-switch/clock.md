@@ -83,7 +83,7 @@ simplifier le routage : la police de `clock.c` en tient compte.
 
 ## PCB
 Projet KiCad 9 dans `kicad/` (`clock.kicad_sch`, `clock.kicad_pcb`), simple
-face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 55,88 × 78,74 mm,
+face (pistes de 0,8 mm sur B.Cu, isolation mini 0,4 mm), 55,88 × 73,66 mm,
 4 trous M3. Pastilles sur la grille de 2,54 mm, pistes sur la grille de
 1,27 mm avec des angles à 45°. Typon et sérigraphie : `cd kicad && make`
 (kibot).

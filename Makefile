@@ -99,6 +99,7 @@ tar:
 	 --exclude=homepage/html\
 	 --exclude=homepage/images\
 	 --exclude=homepage/tgz\
+	 --exclude=*.aar\
 	 --exclude=.git\
 	 $(PROJECT)
 
