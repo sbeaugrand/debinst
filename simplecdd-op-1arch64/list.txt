@@ -259,6 +259,7 @@ tcpdump
 equivs
 mencoder  # mplayer
 ffmpeg
+flac
 openscad
 cpulimit
 firmware-brcm80211  # a1
